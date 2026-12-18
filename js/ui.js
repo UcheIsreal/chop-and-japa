@@ -286,6 +286,9 @@ window.CJ = window.CJ || {};
     });
   }
 
+  let lastTasksHtml = '';
+  let lastPromptHtml = '';
+
   function renderEncore(enc) {
     const box = $('encore-box');
     if (!box) return;
@@ -369,26 +372,78 @@ window.CJ = window.CJ || {};
   }
 
   function bindTouchControls() {
-    window.addEventListener('touchstart', () => {
-      if (window.innerWidth <= 1180) document.body.classList.add('is-touch');
-    }, { once: true, passive: true });
+    const syncTouchMode = () => {
+      const hasTouch = navigator.maxTouchPoints > 0 || 'ontouchstart' in window;
+      if (hasTouch && window.innerWidth <= 920) document.body.classList.add('is-touch');
+      else if (!hasTouch && window.innerWidth > 920) document.body.classList.remove('is-touch');
+    };
+    syncTouchMode();
+    window.addEventListener('resize', syncTouchMode);
+    window.addEventListener('pointerdown', (e) => {
+      if (e.pointerType === 'touch') document.body.classList.add('is-touch');
+      else if (e.pointerType === 'mouse' && window.innerWidth > 680) document.body.classList.remove('is-touch');
+    }, { passive: true });
 
+    // Floating left-thumb joystick (snaps right under your thumb anywhere in bottom-left zone!)
     const zone = $('joystick-zone');
+    const base = $('joystick-base');
     const knob = $('joystick-knob');
-    if (!zone) return;
+    if (!zone || !base) return;
     let activeId = null;
-    const maxR = 34;
-    const updateStick = (cx0, cy0) => {
+    let originX = 0, originY = 0;
+    const maxR = 38;
+
+    const placeBase = (clientX, clientY) => {
       const r = zone.getBoundingClientRect();
-      let dx = cx0 - (r.left + r.width / 2), dy = cy0 - (r.top + r.height / 2);
+      const bw = base.offsetWidth || 104;
+      const bh = base.offsetHeight || 104;
+      const lx = Math.max(bw / 2 + 4, Math.min(r.width - bw / 2 - 4, clientX - r.left));
+      const ly = Math.max(bh / 2 + 4, Math.min(r.height - bh / 2 - 4, clientY - r.top));
+      base.style.left = `${lx - bw / 2}px`;
+      base.style.top = `${ly - bh / 2}px`;
+      base.style.bottom = 'auto';
+      base.classList.add('active');
+      originX = r.left + lx;
+      originY = r.top + ly;
+    };
+
+    const updateStick = (clientX, clientY) => {
+      let dx = clientX - originX, dy = clientY - originY;
       const d = Math.hypot(dx, dy);
       if (d > maxR) { dx = (dx / d) * maxR; dy = (dy / d) * maxR; }
-      knob.style.transform = `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px))`;
-      GAME.touch.dx = dx / maxR; GAME.touch.dy = dy / maxR;
+      knob.style.transform = `translate3d(calc(-50% + ${dx.toFixed(1)}px), calc(-50% + ${dy.toFixed(1)}px), 0)`;
+      GAME.touch.dx = d > 4 ? dx / maxR : 0;
+      GAME.touch.dy = d > 4 ? dy / maxR : 0;
     };
-    const resetStick = () => { activeId = null; knob.style.transform = 'translate(-50%, -50%)'; GAME.touch.dx = 0; GAME.touch.dy = 0; };
-    zone.addEventListener('touchstart', (e) => { e.preventDefault(); AUDIO.unlock(); if (activeId === null && e.changedTouches[0]) { activeId = e.changedTouches[0].identifier; updateStick(e.changedTouches[0].clientX, e.changedTouches[0].clientY); } }, { passive: false });
-    zone.addEventListener('touchmove', (e) => { e.preventDefault(); for (const t of e.changedTouches) if (t.identifier === activeId) updateStick(t.clientX, t.clientY); }, { passive: false });
+
+    const resetStick = (e) => {
+      if (e && activeId !== null) {
+        let ended = false;
+        for (const t of (e.changedTouches || [])) if (t.identifier === activeId) ended = true;
+        if (!ended) return;
+      }
+      activeId = null;
+      base.classList.remove('active');
+      base.style.left = '';
+      base.style.top = '';
+      base.style.bottom = '';
+      knob.style.transform = 'translate3d(-50%, -50%, 0)';
+      GAME.touch.dx = 0; GAME.touch.dy = 0;
+    };
+
+    zone.addEventListener('touchstart', (e) => {
+      e.preventDefault(); AUDIO.unlock();
+      if (activeId === null && e.changedTouches[0]) {
+        const t = e.changedTouches[0];
+        activeId = t.identifier;
+        placeBase(t.clientX, t.clientY);
+        updateStick(t.clientX, t.clientY);
+      }
+    }, { passive: false });
+    zone.addEventListener('touchmove', (e) => {
+      e.preventDefault();
+      for (const t of e.changedTouches) if (t.identifier === activeId) updateStick(t.clientX, t.clientY);
+    }, { passive: false });
     zone.addEventListener('touchend', resetStick);
     zone.addEventListener('touchcancel', resetStick);
 
@@ -399,13 +454,32 @@ window.CJ = window.CJ || {};
       el.addEventListener('touchend', set(false), { passive: false });
       el.addEventListener('touchcancel', set(false), { passive: false });
     };
+    const toggleBtn = (id, prop) => {
+      const el = $(id); if (!el) return;
+      el.addEventListener('touchstart', (e) => {
+        e.preventDefault(); AUDIO.unlock();
+        GAME.touch[prop] = !GAME.touch[prop];
+        el.classList.toggle('active', GAME.touch[prop]);
+      }, { passive: false });
+    };
     holdBtn('tbtn-grab', 'grab');
-    holdBtn('tbtn-sneak', 'sneak');
     holdBtn('tbtn-sprint', 'sprint');
-    holdBtn('tbtn-book', 'book');
     holdBtn('tbtn-scout', 'scout');
+    toggleBtn('tbtn-sneak', 'sneak');
+    toggleBtn('tbtn-book', 'book');
+
     $('tbtn-toss')?.addEventListener('touchstart', (e) => { e.preventDefault(); AUDIO.unlock(); GAME.tossCap(); }, { passive: false });
-    $('tbtn-phone')?.addEventListener('touchstart', (e) => { e.preventDefault(); togglePhone(); }, { passive: false });
+    $('tbtn-buy')?.addEventListener('touchstart', (e) => { e.preventDefault(); AUDIO.unlock(); GAME.touch.buy = true; }, { passive: false });
+    $('tbtn-buy')?.addEventListener('click', () => { AUDIO.unlock(); GAME.touch.buy = true; });
+    $('context-prompt')?.addEventListener('click', () => {
+      AUDIO.unlock();
+      GAME.touch.grab = true;
+      setTimeout(() => { GAME.touch.grab = false; }, 120);
+    });
+    $('encore-track')?.addEventListener('pointerdown', (e) => {
+      e.preventDefault(); AUDIO.unlock();
+      GAME.handleEncoreInput(-1);
+    });
   }
 
   function init() {
@@ -499,6 +573,14 @@ window.CJ = window.CJ || {};
         $('btn-hub-pause').classList.toggle('hidden', hub);
         $('pill-book').classList.toggle('hidden', hub);
         $('pill-toss').classList.toggle('hidden', hub);
+        $('tbtn-book')?.classList.toggle('hidden', hub);
+        $('tbtn-toss')?.classList.toggle('hidden', hub);
+        $('tbtn-sneak')?.classList.toggle('hidden', hub);
+        $('tbtn-buy')?.classList.add('hidden');
+        GAME.touch.sneak = false; GAME.touch.book = false;
+        $('tbtn-sneak')?.classList.remove('active');
+        $('tbtn-book')?.classList.remove('active');
+        lastTasksHtml = ''; lastPromptHtml = '';
         ART.drawPortrait($('hud-portrait'), 'chidi', hub ? 'happy' : 'calm');
       },
       onModeChange(m) {
@@ -545,36 +627,48 @@ window.CJ = window.CJ || {};
         Array.from(hs.children).forEach((el, i) => el.classList.toggle('on', i < heat));
 
         const obj = $('hud-objective');
+        let nextTasksHtml = '';
         if (isHub) {
           obj.classList.remove('ready-japa');
           $('hud-iou').textContent = lifeRank ? lifeRank.title.toUpperCase() : 'OPEN LOBBY';
           if (activeErrand) {
-            $('hud-tasks').innerHTML = `<span class="task-chip japa-now">${activeErrand.icon} ${activeErrand.title} • ${Math.ceil(activeErrand.timeLeft)}s</span>`;
+            nextTasksHtml = `<span class="task-chip japa-now">${activeErrand.icon} ${activeErrand.title} • ${Math.ceil(activeErrand.timeLeft)}s</span>`;
           } else {
-            $('hud-tasks').innerHTML = `<span class="task-chip">Roam, study 📚, run 📦 errands, or press <strong>E</strong> at a venue</span>`;
+            nextTasksHtml = `<span class="task-chip">Roam, study 📚, run 📦 errands, or enter a venue</span>`;
           }
         } else {
           $('hud-iou').textContent = `GBESE ₦${run.iou.toLocaleString()}`;
           obj.classList.toggle('ready-japa', quotaReady);
           if (quotaReady) {
-            $('hud-tasks').innerHTML = `<span class="task-chip japa-now">➜ JAPA TO ${map.exit.label}!</span>`;
+            nextTasksHtml = `<span class="task-chip japa-now">➜ JAPA TO ${map.exit.label}!</span>`;
           } else {
-            let html = `<span class="task-chip ${run.snacks >= map.quota.snacks ? 'done' : ''}">🥨 ${Math.min(run.snacks, map.quota.snacks)}/${map.quota.snacks}</span>`;
+            nextTasksHtml = `<span class="task-chip ${run.snacks >= map.quota.snacks ? 'done' : ''}">🥨 ${Math.min(run.snacks, map.quota.snacks)}/${map.quota.snacks}</span>`;
             if (map.quota.meals > 0) {
-              html += `<span class="task-chip ${run.meals >= map.quota.meals ? 'done' : ''}">🍛 ${Math.min(run.meals, map.quota.meals)}/${map.quota.meals}</span>`;
+              nextTasksHtml += `<span class="task-chip ${run.meals >= map.quota.meals ? 'done' : ''}">🍛 ${Math.min(run.meals, map.quota.meals)}/${map.quota.meals}</span>`;
             }
             if (map.sideGoal) {
-              html += `<span class="task-chip ${run.sideDone ? 'done' : ''}">★ ${run.sideDone ? 'Bonus Done!' : map.sideGoal.text}</span>`;
+              nextTasksHtml += `<span class="task-chip ${run.sideDone ? 'done' : ''}">★ ${run.sideDone ? 'Bonus Done!' : map.sideGoal.text}</span>`;
             }
-            $('hud-tasks').innerHTML = html;
           }
+        }
+        if (nextTasksHtml !== lastTasksHtml) {
+          lastTasksHtml = nextTasksHtml;
+          $('hud-tasks').innerHTML = nextTasksHtml;
         }
 
         $('caps-count').textContent = player.caps;
         const tc = $('tcaps-count'); if (tc) tc.textContent = player.caps;
         const canAffordNearest = nearestItem && (save.bank || 0) >= FOODS[nearestItem.food].price;
-        $('pill-grab').classList.toggle('ready', !!(nearestItem || nearestPortal || nearestBreaker || nearestInteract || nearestDisguise || nearestDoor));
+        const hasAction = !!(nearestItem || nearestPortal || nearestBreaker || nearestInteract || nearestDisguise || nearestDoor);
+        $('pill-grab').classList.toggle('ready', hasAction);
         $('pill-grab').classList.toggle('active', player.eating);
+        $('tbtn-grab')?.classList.toggle('ready', hasAction);
+        $('tbtn-toss')?.classList.toggle('empty', player.caps <= 0);
+        const tbuy = $('tbtn-buy');
+        if (tbuy) {
+          tbuy.classList.toggle('hidden', !canAffordNearest || isHub);
+          if (canAffordNearest) tbuy.textContent = `💳 BUY ₦${FOODS[nearestItem.food].price.toLocaleString()}`;
+        }
         $('pill-buy').classList.toggle('ready', !!canAffordNearest);
         $('pill-buy').classList.toggle('hidden', isHub);
         $('pill-sneak').classList.toggle('active', player.crouch);
@@ -584,33 +678,34 @@ window.CJ = window.CJ || {};
         $('pill-toss').classList.toggle('empty', player.caps <= 0);
 
         const prompt = $('context-prompt');
+        let nextPrompt = '';
         if (nearestPortal) {
-          prompt.innerHTML = `<kbd>E</kbd> <strong>${nearestPortal.title}</strong> (${nearestPortal.label})`;
-          prompt.classList.remove('hidden');
+          nextPrompt = `<kbd>E</kbd> <strong>${nearestPortal.title}</strong> (${nearestPortal.label})`;
         } else if (nearestDisguise) {
-          prompt.innerHTML = `<kbd>E</kbd> 👔 Wear <strong>${nearestDisguise.label}</strong> (fools staff!)`;
-          prompt.classList.remove('hidden');
+          nextPrompt = `<kbd>E</kbd> 👔 Wear <strong>${nearestDisguise.label}</strong>`;
         } else if (nearestBreaker) {
-          prompt.innerHTML = `<kbd>E</kbd> ⚡ <strong>${nearestBreaker.label}</strong> (DOWN NEPA!)`;
-          prompt.classList.remove('hidden');
+          nextPrompt = `<kbd>E</kbd> ⚡ <strong>${nearestBreaker.label}</strong>`;
         } else if (nearestDoor) {
-          prompt.innerHTML = `<kbd>E</kbd> Open Door`;
-          prompt.classList.remove('hidden');
+          nextPrompt = `<kbd>E</kbd> Open Door`;
         } else if (nearestInteract) {
-          prompt.innerHTML = `<kbd>E</kbd> <strong>${nearestInteract.label}</strong>`;
-          prompt.classList.remove('hidden');
+          nextPrompt = `<kbd>E</kbd> <strong>${nearestInteract.label}</strong>`;
         } else if (nearestItem) {
           const def = FOODS[nearestItem.food];
-          const buyTag = canAffordNearest ? ` &nbsp;•&nbsp; <kbd>B</kbd> <strong style="color:#6bffb8">BUY ₦${def.price.toLocaleString()} (LEGAL)</strong>` : '';
-          prompt.innerHTML = (def.kind === 'meal'
-            ? `<kbd>HOLD E</kbd> Sneak-Eat <strong>${def.name}</strong>`
+          const buyTag = canAffordNearest ? ` &nbsp;•&nbsp; <kbd>B</kbd> <strong style="color:#6bffb8">BUY ₦${def.price.toLocaleString()}</strong>` : '';
+          nextPrompt = (def.kind === 'meal'
+            ? `<kbd>HOLD E</kbd> Eat <strong>${def.name}</strong>`
             : `<kbd>E</kbd> Snatch <strong>${def.name}</strong>`) + buyTag;
-          prompt.classList.remove('hidden');
         } else if (player.inCover && !player.hidden) {
-          prompt.innerHTML = `<kbd>SPACE</kbd> Crouch to hide inside cover`;
-          prompt.classList.remove('hidden');
-        } else {
-          prompt.classList.add('hidden');
+          nextPrompt = `<kbd>SPACE</kbd> Crouch to hide`;
+        }
+        if (nextPrompt !== lastPromptHtml) {
+          lastPromptHtml = nextPrompt;
+          if (nextPrompt) {
+            prompt.innerHTML = nextPrompt;
+            prompt.classList.remove('hidden');
+          } else {
+            prompt.classList.add('hidden');
+          }
         }
       },
       onBanner(text, kind) {

@@ -2,6 +2,19 @@ window.CJ = window.CJ || {};
 
 (function () {
   const patterns = {};
+  let glowSprite = null;
+
+  function getGlowSprite() {
+    if (glowSprite) return glowSprite;
+    glowSprite = makeCanvas(64, 64, (g) => {
+      const grad = g.createRadialGradient(32, 32, 2, 32, 32, 32);
+      grad.addColorStop(0, 'rgba(255, 224, 112, 0.78)');
+      grad.addColorStop(1, 'rgba(255, 160, 40, 0)');
+      g.fillStyle = grad;
+      g.fillRect(0, 0, 64, 64);
+    });
+    return glowSprite;
+  }
 
   function makeCanvas(w, h, drawFn) {
     const c = document.createElement('canvas');
@@ -1116,14 +1129,8 @@ window.CJ = window.CJ || {};
         const bx = (1 - u) * (1 - u) * p.x1 + 2 * (1 - u) * u * mx + u * u * p.x2;
         const by = (1 - u) * (1 - u) * p.y1 + 2 * (1 - u) * u * my + u * u * p.y2;
         if (isLit) {
-          const pulse = 0.78 + 0.22 * Math.sin(t * 3 + i * 1.1);
-          const g = ctx.createRadialGradient(bx, by, 1, bx, by, timeOfDay === 'dusk' ? 28 : 16);
-          g.addColorStop(0, `rgba(255, 224, 112, ${0.72 * pulse})`);
-          g.addColorStop(1, 'rgba(255, 160, 40, 0)');
-          ctx.fillStyle = g;
-          ctx.beginPath();
-          ctx.arc(bx, by, timeOfDay === 'dusk' ? 28 : 16, 0, Math.PI * 2);
-          ctx.fill();
+          const rad = timeOfDay === 'dusk' ? 28 : 16;
+          ctx.drawImage(getGlowSprite(), bx - rad, by - rad, rad * 2, rad * 2);
         }
         ctx.fillStyle = i % 3 === 0 ? '#ffe680' : i % 3 === 1 ? '#ffae42' : '#fff5cc';
         ctx.beginPath();

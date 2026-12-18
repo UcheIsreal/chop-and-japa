@@ -29,11 +29,16 @@
 html, body, #app {
   width: 100%;
   height: 100%;
+  height: 100dvh;
   overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: none;
   background: var(--bg-deep);
   color: var(--cream);
   font-family: var(--font-body);
   user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
 }
 
 #game-canvas {
@@ -1071,7 +1076,7 @@ kbd {
   bottom: 72px;
   left: 50%;
   transform: translateX(-50%);
-  background: rgba(20, 14, 10, 0.92);
+  background: rgba(20, 14, 10, 0.94);
   border: 2px solid var(--gold);
   color: var(--cream);
   padding: 7px 16px;
@@ -1081,6 +1086,12 @@ kbd {
   display: flex;
   align-items: center;
   gap: 8px;
+  max-width: calc(100vw - 24px);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: auto;
+  cursor: pointer;
   box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55);
 }
 
@@ -1594,3 +1605,220 @@ body.is-touch .context-prompt { bottom: 152px; }
   display: flex; align-items: center; justify-content: center;
 }
 .encore-feedback { font-family: var(--font-display); font-size: 0.78rem; font-weight: 800; text-align: center; color: #fff2c2; }
+
+
+/* ===== MOBILE 60FPS & ERGONOMIC TOUCH OVERRIDES ===== */
+.modal-card, .phone-body, .story-body, .atm-log, .receipt-items {
+  touch-action: pan-y;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Disable GPU-heavy backdrop-filter blur on mobile/touch for smooth 60 FPS */
+@media (max-width: 960px), (pointer: coarse) {
+  .card-glass {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background: rgba(22, 15, 12, 0.94);
+  }
+  .modal-overlay {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background: rgba(10, 6, 4, 0.86);
+  }
+}
+
+/* Safe-area padding & floating thumb joystick */
+.hud {
+  padding:
+    max(12px, env(safe-area-inset-top))
+    max(12px, env(safe-area-inset-right))
+    max(12px, env(safe-area-inset-bottom))
+    max(12px, env(safe-area-inset-left));
+}
+
+.touch-controls {
+  left: max(6px, env(safe-area-inset-left));
+  right: max(12px, env(safe-area-inset-right));
+  bottom: max(12px, env(safe-area-inset-bottom));
+  align-items: flex-end;
+}
+
+.joystick-zone {
+  position: relative;
+  width: min(46vw, 220px);
+  height: min(38vh, 210px);
+  touch-action: none;
+}
+
+.joystick-base {
+  position: absolute;
+  left: 16px;
+  bottom: 10px;
+  top: auto;
+  width: 104px;
+  height: 104px;
+  background: rgba(20, 14, 10, 0.56);
+  border: 2px solid rgba(247, 198, 0, 0.52);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.38);
+  transition: opacity 0.14s;
+  opacity: 0.78;
+}
+.joystick-base.active { opacity: 1; border-color: var(--gold-bright); }
+
+.joystick-knob {
+  width: 46px;
+  height: 46px;
+  will-change: transform;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
+}
+
+.touch-buttons { gap: 8px; padding-bottom: 6px; }
+.touch-row { gap: 7px; justify-content: flex-end; }
+.tbtn {
+  min-width: 52px;
+  min-height: 46px;
+  padding: 10px 13px;
+  border-radius: 13px;
+  font-size: 0.76rem;
+  letter-spacing: 0.02em;
+  background: rgba(22, 15, 12, 0.88);
+  border: 2px solid rgba(247, 198, 0, 0.5);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.42);
+  touch-action: none;
+}
+.tbtn-primary {
+  width: auto;
+  min-width: 112px;
+  min-height: 54px;
+  padding: 12px 18px;
+  font-size: 0.88rem;
+  background: linear-gradient(180deg, var(--gold-bright), var(--gold));
+  color: #1c1308;
+  border-color: #fff2a8;
+}
+.tbtn-primary.ready {
+  box-shadow: 0 0 18px rgba(247, 198, 0, 0.78);
+  transform: scale(1.03);
+}
+.tbtn-buy {
+  min-height: 46px;
+  padding: 10px 18px;
+  background: linear-gradient(180deg, #36e292, #1fb870);
+  color: #062415;
+  border-color: #b8ffdc;
+  font-size: 0.84rem;
+  font-weight: 800;
+  box-shadow: 0 0 18px rgba(54, 226, 146, 0.65);
+}
+.tbtn-sneak { min-height: 54px; min-width: 72px; }
+.tbtn.active {
+  background: var(--emerald);
+  color: #062415;
+  border-color: #b8ffdc;
+}
+.tbtn.empty { opacity: 0.4; }
+
+body.is-touch .title-controls-strip { display: none; }
+body.is-touch .context-prompt { bottom: calc(160px + env(safe-area-inset-bottom)); font-size: 0.8rem; padding: 6px 12px; }
+body.is-touch .subtitle-toast { bottom: calc(202px + env(safe-area-inset-bottom)); font-size: 0.8rem; padding: 7px 12px; }
+body.is-touch kbd { display: none; }
+body.is-touch .encore-track { height: 46px; cursor: pointer; }
+body.is-touch .encore-beat { width: 34px; height: 34px; margin-left: -17px; top: 5px; font-size: 0.92rem; }
+.encore-track { cursor: pointer; }
+
+/* Portrait Phone Layout (<= 680px) */
+@media (max-width: 680px) {
+  .title-controls-strip { display: none; }
+  .title-content { gap: 11px; padding: 0 6px; }
+  .title-top-tag { font-size: 0.66rem; padding: 5px 11px; gap: 6px; }
+  .game-logo { gap: 8px; }
+  .game-subtitle { font-size: 0.78rem; letter-spacing: 0.24em; }
+  .game-tagline { font-size: 0.9rem; line-height: 1.45; }
+  .title-actions { width: 100%; flex-direction: column; gap: 9px; }
+  .title-actions .btn { width: 100%; padding: 13px 18px; font-size: 1rem; }
+
+  .hud-top {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 6px;
+    align-items: start;
+  }
+  .hud-vitals {
+    min-width: 0;
+    padding: 6px 8px 6px 6px;
+    gap: 7px;
+    border-radius: 13px;
+  }
+  .portrait-ring { width: 38px; height: 38px; border-radius: 10px; }
+  .vitals-bars { gap: 4px; }
+  .vital-row { grid-template-columns: 36px 1fr 30px; gap: 4px; }
+  .vital-label { font-size: 0.54rem; }
+  .vital-num { font-size: 0.58rem; }
+  .bar-track { height: 7px; }
+  .bar-stamina { height: 5px; }
+  .bank-badge, .cred-badge, .int-badge, .disguise-badge, .weather-badge, .scout-badge, .blackout-badge {
+    font-size: 0.58rem;
+    padding: 1px 5px;
+  }
+
+  .hud-right { gap: 4px; }
+  .hud-right-bar { flex-direction: column-reverse; align-items: flex-end; gap: 4px; }
+  .hud-icon-btns { gap: 5px; }
+  .icon-btn { width: 34px; height: 34px; font-size: 0.92rem; border-radius: 9px; }
+  .heat-stars { font-size: 0.78rem; padding: 3px 6px; }
+
+  .hud-objective {
+    grid-column: 1 / -1;
+    width: 100%;
+    padding: 5px 10px;
+    border-radius: 11px;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 4px 8px;
+  }
+  .obj-meta { gap: 6px; font-size: 0.7rem; }
+  .obj-tasks { gap: 5px; }
+  .task-chip { font-size: 0.68rem; padding: 2px 7px; }
+  .alert-banner { top: 122px; font-size: 0.8rem; padding: 6px 14px; max-width: 90vw; text-align: center; }
+
+  .modal-card { padding: 18px 16px 16px; border-radius: 16px; gap: 10px; }
+  .modal-card h2 { font-size: 1.38rem; }
+  .phone-overlay { padding: 8px; }
+  .phone-device { width: 100%; height: calc(100dvh - 16px); max-height: none; border-radius: 22px; }
+  .cutscene-overlay { padding: 12px; padding-bottom: max(14px, env(safe-area-inset-bottom)); }
+  .cutscene-box { padding: 14px 16px; gap: 10px; }
+  .cutscene-portrait-col canvas { width: 68px; height: 68px; }
+  .cutscene-line { font-size: 0.88rem; min-height: 0; }
+  .atm-amount { font-size: 1.55rem; }
+  .caught-overlay { padding: 14px 12px; }
+  .caught-bottom { padding: 10px 12px; gap: 8px; }
+  .btn-dance { padding: 8px 10px; font-size: 0.76rem; }
+  .tbtn { min-width: 46px; min-height: 44px; padding: 8px 10px; font-size: 0.7rem; }
+  .tbtn-primary { min-width: 96px; min-height: 50px; padding: 10px 14px; font-size: 0.8rem; }
+  .tbtn-sneak { min-width: 64px; min-height: 50px; }
+}
+
+/* Landscape Phone Layout (short height <= 500px) */
+@media (max-height: 500px) and (max-width: 960px) {
+  .title-controls-strip { display: none; }
+  .title-content { gap: 7px; }
+  .game-logo { font-size: 2.8rem; }
+  .game-tagline { font-size: 0.82rem; max-width: 520px; }
+  .title-actions .btn-lg { padding: 10px 18px; font-size: 0.9rem; }
+  .hud { padding: 7px max(12px, env(safe-area-inset-right)) 7px max(12px, env(safe-area-inset-left)); }
+  .hud-vitals { padding: 4px 8px; min-width: 175px; }
+  .portrait-ring { width: 34px; height: 34px; }
+  .hud-objective { padding: 4px 10px; gap: 3px; }
+  .stage-name { display: none; }
+  .minimap-wrap { display: none; }
+  .joystick-zone { width: 170px; height: 150px; }
+  .joystick-base { width: 86px; height: 86px; }
+  .joystick-knob { width: 38px; height: 38px; }
+  .tbtn { min-height: 38px; min-width: 44px; padding: 6px 9px; font-size: 0.68rem; }
+  .tbtn-primary, .tbtn-sneak { min-height: 44px; }
+  body.is-touch .context-prompt { bottom: 112px; }
+  body.is-touch .subtitle-toast { bottom: 148px; }
+  .phone-device { height: calc(100dvh - 14px); max-height: none; }
+}

@@ -13,7 +13,14 @@ window.CJ = window.CJ || {};
   const NPC_R = 14;
 
   let canvas, ctx, miniCanvas, miniCtx;
+  let floorCache = null;
+  let floorCacheId = '';
   let viewW = 1280, viewH = 720, dpr = 1;
+  let mobilePerf = false;
+  let slowFrames = 0;
+  let dprDowngraded = false;
+  let frameCount = 0;
+  let needsStaticRedraw = true;
   let lastTs = 0;
   let time = 0;
 
@@ -85,7 +92,7 @@ window.CJ = window.CJ || {};
 
   // Input
   const keys = {};
-  const touch = { dx: 0, dy: 0, grab: false, sneak: false, sprint: false, book: false, scout: false };
+  const touch = { dx: 0, dy: 0, grab: false, sneak: false, sprint: false, book: false, scout: false, buy: false };
   const mouse = { x: 0, y: 0, inside: false, rightDown: false, worldX: 0, worldY: 0 };
   let prevRead = false;
   let prevUse = false;
@@ -462,7 +469,8 @@ window.CJ = window.CJ || {};
     disguises = (m.disguises || []).map((d, i) => ({ uid: i, ...d, taken: false }));
     doors = (m.doors || []).map((d, i) => ({ uid: i, ...d, openAmt: 0, targetOpen: 0, closeTimer: 0 }));
     rooms = (m.rooms || []).map((r, i) => ({ uid: i, ...r, reveal: 0 }));
-    raindrops = Array.from({ length: 120 }, () => ({ x: Math.random() * 1600, y: Math.random() * 1000, len: 14 + Math.random() * 14, sp: 520 + Math.random() * 240 }));
+    raindrops = Array.from({ length: mobilePerf ? 52 : 110 }, () => ({ x: Math.random() * 1600, y: Math.random() * 1000, len: 14 + Math.random() * 14, sp: 520 + Math.random() * 240 }));
+    buildFloorCache(m);
     puddles = [];
     activeErrand = null;
     encore = null;
@@ -481,7 +489,8 @@ window.CJ = window.CJ || {};
     }));
 
     // Ambient floating pollen/leaves or fireflies
-    motes = Array.from({ length: m.timeOfDay === 'dusk' ? 42 : 24 }, () => ({
+    const moteCount = m.timeOfDay === 'dusk' ? (mobilePerf ? 18 : 38) : (mobilePerf ? 10 : 22);
+    motes = Array.from({ length: moteCount }, () => ({
       x: Math.random() * m.width,
       y: Math.random() * m.height,
       vx: (Math.random() - 0.5) * 18,
@@ -527,8 +536,30 @@ window.CJ = window.CJ || {};
     if (hooks.onStageLoaded) hooks.onStageLoaded(map, false);
   }
 
+  function buildFloorCache(m) {
+    const key = `${isHub ? 'h' : 's'}:${m.id}:${m.timeOfDay}`;
+    if (floorCache && floorCacheId === key) return;
+    try {
+      const fc = document.createElement('canvas');
+      fc.width = m.width;
+      fc.height = m.height;
+      const g = fc.getContext('2d', { alpha: false });
+      g.fillStyle = '#140f0d';
+      g.fillRect(0, 0, m.width, m.height);
+      for (const z of m.zones) {
+        if (z.kind === 'lagoon' || z.kind === 'east_hills') continue;
+        ART.drawZone(g, z, 0, m.timeOfDay);
+      }
+      floorCache = fc;
+      floorCacheId = key;
+    } catch {
+      floorCache = null;
+    }
+  }
+
   function setMode(m) {
     mode = m;
+    needsStaticRedraw = true;
     if (m === 'playing') {
       updateMusic();
       syncHud();
@@ -575,7 +606,10 @@ window.CJ = window.CJ || {};
 
   // ---- FX & SUBTITLES ----
   function spawnParticles(x, y, color, count, speed, life, size) {
-    for (let i = 0; i < count; i++) {
+    const cap = mobilePerf ? 75 : 160;
+    const n = mobilePerf ? Math.max(1, Math.ceil(count * 0.65)) : count;
+    for (let i = 0; i < n; i++) {
+      if (particles.length >= cap) particles.shift();
       const a = Math.random() * Math.PI * 2;
       const sp = (0.35 + Math.random() * 0.8) * speed;
       particles.push({
@@ -979,8 +1013,9 @@ window.CJ = window.CJ || {};
       if (Math.hypot(player.x - ia.x, player.y - ia.y) <= 48) { nearestInteract = ia; break; }
     }
 
-    // B = Buy food legally with your real Naira bank balance!
-    const wantBuy = !!(keys.KeyB);
+    // B (or mobile BUY button) = Buy food legally with your real Naira bank balance!
+    const wantBuy = !!(keys.KeyB || touch.buy);
+    touch.buy = false;
     const justPressedBuy = wantBuy && !prevBuy;
     prevBuy = wantBuy;
 
@@ -1121,7 +1156,7 @@ window.CJ = window.CJ || {};
           printAccum = 0;
           if (!isOnLaterite(player.x, player.y)) muddySteps -= 1;
           footprints.push({ x: player.x + (Math.random() - 0.5) * 6, y: player.y + 9, alpha: 0.42 });
-          if (footprints.length > 48) footprints.shift();
+          if (footprints.length > (mobilePerf ? 24 : 48)) footprints.shift();
         }
       }
     } else {
@@ -1529,7 +1564,16 @@ window.CJ = window.CJ || {};
 
   function getTargetZoom(isScout) {
     const cover = map ? Math.max(viewW / map.width, viewH / map.height) : 1;
-    const base = clamp(Math.min(viewW / 1080, viewH / 680), 0.66, 1.3);
+    let base;
+    if (viewW < viewH && viewW <= 680) {
+      // Portrait phone: show generous horizontal slice around Chidi
+      base = clamp(viewW / 540, 0.68, 1.0);
+    } else if (viewH <= 500) {
+      // Landscape phone: crisp wide handheld view
+      base = clamp(viewH / 520, 0.66, 0.92);
+    } else {
+      base = clamp(Math.min(viewW / 1080, viewH / 680), 0.66, 1.3);
+    }
     const ideal = isScout ? base * 0.78 : base;
     return Math.max(ideal, cover);
   }
@@ -1554,10 +1598,10 @@ window.CJ = window.CJ || {};
     } else if (mode === 'cutscene') {
       tx = map.width * 0.48; ty = map.height * 0.46;
     } else if (mode === 'playing') {
-      // Smooth cursor look-ahead + dramatic Peer/Scout pan on Right-Click / V!
-      const nx = mouse.inside ? clamp((mouse.x - viewW / 2) / (viewW / 2), -1, 1) : Math.cos(player.angle);
-      const ny = mouse.inside ? clamp((mouse.y - viewH / 2) / (viewH / 2), -1, 1) : Math.sin(player.angle);
-      const reach = scouting ? 260 : 48;
+      const useMouseLook = !mobilePerf && mouse.inside;
+      const nx = useMouseLook ? clamp((mouse.x - viewW / 2) / (viewW / 2), -1, 1) : Math.cos(player.angle);
+      const ny = useMouseLook ? clamp((mouse.y - viewH / 2) / (viewH / 2), -1, 1) : Math.sin(player.angle);
+      const reach = scouting ? (mobilePerf ? 195 : 260) : (useMouseLook ? 48 : 34);
       tx += nx * reach;
       ty += ny * reach;
     }
@@ -1620,7 +1664,7 @@ window.CJ = window.CJ || {};
 
   // ---- RENDERING ----
   function drawCone(ox, oy, angle, fov, range, fillInner, fillOuter, stroke) {
-    const rays = 24;
+    const rays = mobilePerf ? 13 : 22;
     const half = fov * 0.5;
     ctx.save();
     ctx.beginPath();
@@ -1685,18 +1729,45 @@ window.CJ = window.CJ || {};
   }
 
   function drawWorld() {
+    const halfW = viewW / (2 * cam.zoom);
+    const halfH = viewH / (2 * cam.zoom);
+    const vL = cam.x - halfW - 140;
+    const vR = cam.x + halfW + 140;
+    const vT = cam.y - halfH - 140;
+    const vB = cam.y + halfH + 140;
+    const inView = (x, y, pad) => {
+      const p = pad || 0;
+      return x + p >= vL && x - p <= vR && y + p >= vT && y - p <= vB;
+    };
+
     ctx.save();
-    const sx = (Math.random() - 0.5) * cam.shake * 2;
-    const sy = (Math.random() - 0.5) * cam.shake * 2;
+    const sx = cam.shake > 0.1 ? (Math.random() - 0.5) * cam.shake * 2 : 0;
+    const sy = cam.shake > 0.1 ? (Math.random() - 0.5) * cam.shake * 2 : 0;
     ctx.translate(viewW / 2 + sx, viewH / 2 + sy);
     ctx.scale(cam.zoom, cam.zoom);
     ctx.translate(-cam.x, -cam.y);
 
-    // 1. Floor zones
-    for (const z of map.zones) ART.drawZone(ctx, z, time, map.timeOfDay);
+    // 1. Floor zones (fast single-blit offscreen cache + live animated lagoon/hills!)
+    if (floorCache) {
+      const csx = Math.max(0, Math.floor(cam.x - halfW - 12));
+      const csy = Math.max(0, Math.floor(cam.y - halfH - 12));
+      const csw = Math.min(map.width - csx, Math.ceil(halfW * 2 + 24));
+      const csh = Math.min(map.height - csy, Math.ceil(halfH * 2 + 24));
+      if (csw > 0 && csh > 0) ctx.drawImage(floorCache, csx, csy, csw, csh, csx, csy, csw, csh);
+      for (const z of map.zones) {
+        if ((z.kind === 'lagoon' || z.kind === 'east_hills') && z.x + z.w >= vL && z.x <= vR && z.y + z.h >= vT && z.y <= vB) {
+          ART.drawZone(ctx, z, time, map.timeOfDay);
+        }
+      }
+    } else {
+      for (const z of map.zones) {
+        if (z.x + z.w >= vL && z.x <= vR && z.y + z.h >= vT && z.y <= vB) ART.drawZone(ctx, z, time, map.timeOfDay);
+      }
+    }
 
     // 2. Dusty red laterite footprints
     for (const fp of footprints) {
+      if (!inView(fp.x, fp.y, 12)) continue;
       ctx.fillStyle = `rgba(145, 58, 32, ${fp.alpha})`;
       ctx.beginPath(); ctx.ellipse(fp.x, fp.y, 4, 2.5, 0, 0, Math.PI * 2); ctx.fill();
     }
@@ -1710,9 +1781,10 @@ window.CJ = window.CJ || {};
     drawPortals();
     drawExitGate();
 
-    // 4. CCTV cones & NPC vision cones
+    // 4. CCTV cones & NPC vision cones (frustum-culled!)
     const rangeMult = blackoutTimer > 0 ? 0.58 : 1.0;
     for (const cm of cameras) {
+      if (!inView(cm.x, cm.y, cm.range)) continue;
       if (blackoutTimer <= 0) {
         const hot = cm.susp > 0.15;
         drawCone(cm.x, cm.y, cm.angle, cm.fov, cm.range,
@@ -1725,10 +1797,12 @@ window.CJ = window.CJ || {};
       ctx.strokeStyle = '#111'; ctx.lineWidth = 2; ctx.stroke();
     }
     for (const n of npcs) {
+      const r = n.visionRange * rangeMult;
+      if (!inView(n.x, n.y, r)) continue;
       const isA = n.state === 'alert';
       const isS = n.state === 'suspicious' || n.state === 'investigate' || n.suspicion > 0.2;
       const isLit = n.flashlight || map.timeOfDay === 'dusk' || blackoutTimer > 0;
-      drawCone(n.x, n.y, n.angle, n.visionAngle, n.visionRange * rangeMult,
+      drawCone(n.x, n.y, n.angle, n.visionAngle, r,
         isA ? 'rgba(242,72,50,0.52)' : isS ? 'rgba(255,196,36,0.46)' : isLit ? (n.isBlogger ? 'rgba(130,240,255,0.44)' : 'rgba(255,242,170,0.46)') : 'rgba(255,208,66,0.38)',
         'rgba(255,208,66,0.06)',
         isA ? 'rgba(255,100,80,0.75)' : isS ? 'rgba(255,190,40,0.7)' : 'rgba(186,124,12,0.46)');
@@ -1758,8 +1832,8 @@ window.CJ = window.CJ || {};
       else if (tr.kind === 'car') ART.drawCar(ctx, tr.pos, tr.y - 28, tr.color, tr.dir, headlights);
     }
 
-    // 8. Aim reticle when hovering with caps
-    if (mode === 'playing' && !isHub && mouse.inside && player.caps > 0) {
+    // 8. Aim reticle (desktop mouse only!)
+    if (mode === 'playing' && !isHub && !mobilePerf && mouse.inside && player.caps > 0) {
       const dx = mouse.worldX - player.x, dy = mouse.worldY - player.y;
       const d = Math.hypot(dx, dy);
       if (d > 48) {
@@ -1787,11 +1861,15 @@ window.CJ = window.CJ || {};
     for (const dr of doors) ART.drawDoor(ctx, dr, time, dr === nearestDoor);
     if (isHub && activeErrand) ART.drawErrandBeacon(ctx, activeErrand, time);
 
-    // 10. Y-sorted entities
+    // 10. Y-sorted entities (frustum-culled for 60 FPS on mobile!)
     const drawList = [];
-    for (const c of map.colliders) drawList.push({ y: c.y + c.h, fn: () => ART.drawCollider(ctx, c, time) });
+    for (const c of map.colliders) {
+      if (c.x + c.w >= vL && c.x <= vR && c.y + c.h >= vT && c.y <= vB) {
+        drawList.push({ y: c.y + c.h, fn: () => ART.drawCollider(ctx, c, time) });
+      }
+    }
     for (const cov of map.covers) {
-      if (cov.kind !== 'mango_shade') {
+      if (cov.kind !== 'mango_shade' && inView(cov.x, cov.y, cov.r + 12)) {
         const inside = player && Math.hypot(player.x - cov.x, player.y - cov.y) <= cov.r - 2;
         drawList.push({ y: cov.y + cov.r * 0.45, fn: () => ART.drawCover(ctx, cov, time, inside) });
       }
@@ -1902,9 +1980,17 @@ window.CJ = window.CJ || {};
       ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.4; ctx.stroke();
     }
 
-    // 12. Overhead props
+    // 12. Overhead props (culled)
     const tod = blackoutTimer > 0 ? 'morning' : map.timeOfDay;
-    for (const p of map.props) ART.drawPropOverhead(ctx, p, time, player, tod);
+    for (const p of map.props) {
+      if (p.kind === 'string_lights') {
+        if (Math.max(p.x1, p.x2) >= vL && Math.min(p.x1, p.x2) <= vR && Math.max(p.y1, p.y2) >= vT - 30 && Math.min(p.y1, p.y2) <= vB) {
+          ART.drawPropOverhead(ctx, p, time, player, tod);
+        }
+      } else if (inView(p.x + (p.w || 0) / 2, p.y + (p.h || 0) / 2, Math.max(p.w || 0, p.h || 0, p.r || 90))) {
+        ART.drawPropOverhead(ctx, p, time, player, tod);
+      }
+    }
 
     // 12b. Soft Interior Fog-of-War over unexplored rooms
     for (const rm of rooms) {
@@ -1930,6 +2016,7 @@ window.CJ = window.CJ || {};
 
     // 13. Ambient motes / fireflies
     for (const mt of motes) {
+      if (!inView(mt.x, mt.y, 8)) continue;
       const a = 0.25 + 0.55 * Math.abs(Math.sin(time * 2.2 + mt.phase));
       ctx.fillStyle = map.timeOfDay === 'dusk' ? `rgba(255,235,120,${a})` : `rgba(255,244,195,${a * 0.55})`;
       ctx.beginPath(); ctx.arc(mt.x, mt.y, mt.size, 0, Math.PI * 2); ctx.fill();
@@ -2123,26 +2210,56 @@ window.CJ = window.CJ || {};
   }
 
   function render() {
-    ctx.clearRect(0, 0, viewW, viewH);
-    if (mode === 'caught') drawDanceOfShame();
-    else { drawWorld(); drawMinimap(); }
+    const isFrozenModal = mode === 'paused' || mode === 'phone' || mode === 'atm' || mode === 'quiz' || mode === 'clear' || mode === 'faint' || mode === 'epilogue';
+    if (isFrozenModal) {
+      if (!needsStaticRedraw) return;
+      needsStaticRedraw = false;
+    }
+    ctx.fillStyle = '#140f0d';
+    ctx.fillRect(0, 0, viewW, viewH);
+    if (mode === 'caught') {
+      drawDanceOfShame();
+    } else {
+      drawWorld();
+      frameCount += 1;
+      if (!mobilePerf && frameCount % 4 === 0) drawMinimap();
+    }
   }
 
   function loop(ts) {
+    requestAnimationFrame(loop);
+    if (document.hidden) { lastTs = 0; return; }
     if (!lastTs) lastTs = ts;
-    const dt = Math.min(0.05, (ts - lastTs) / 1000);
+    const rawDt = (ts - lastTs) / 1000;
     lastTs = ts;
+    const dt = Math.min(0.05, Math.max(0.001, rawDt));
+
+    // Automatic dynamic DPR downgrade on struggling mobile phones
+    if (mobilePerf && !dprDowngraded && mode === 'playing') {
+      if (rawDt > 0.028) {
+        slowFrames += 1;
+        if (slowFrames >= 24 && dpr > 1) {
+          dprDowngraded = true;
+          resize();
+        }
+      } else {
+        slowFrames = Math.max(0, slowFrames - 1);
+      }
+    }
+
     update(dt);
     render();
-    requestAnimationFrame(loop);
   }
 
   function resize() {
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
     viewW = window.innerWidth; viewH = window.innerHeight;
+    mobilePerf = (navigator.maxTouchPoints > 0 && Math.min(viewW, viewH) <= 920) || viewW <= 680 || viewH <= 500;
+    const maxDpr = mobilePerf ? (dprDowngraded ? 1 : 1.25) : 2;
+    dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
     canvas.width = Math.floor(viewW * dpr); canvas.height = Math.floor(viewH * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     cam.zoom = getTargetZoom(scouting);
+    needsStaticRedraw = true;
   }
 
   function setDanceMove(m) {
@@ -2220,7 +2337,7 @@ window.CJ = window.CJ || {};
   function init(callbacks) {
     hooks = callbacks || {};
     canvas = document.getElementById('game-canvas');
-    ctx = canvas.getContext('2d');
+    ctx = canvas.getContext('2d', { alpha: false });
     miniCanvas = document.getElementById('minimap-canvas');
     miniCtx = miniCanvas ? miniCanvas.getContext('2d') : null;
     resize();
@@ -2263,8 +2380,9 @@ window.CJ = window.CJ || {};
       mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; mouse.inside = true;
     });
     canvas.addEventListener('mouseleave', () => { mouse.inside = false; mouse.rightDown = false; });
-    canvas.addEventListener('mousedown', (e) => {
+    canvas.addEventListener('pointerdown', (e) => {
       AUDIO.unlock();
+      if (e.pointerType !== 'mouse') return; // Touch uses dedicated CAP button — never waste caps on accidental taps!
       if (e.button === 2) { mouse.rightDown = true; return; }
       if (mode === 'playing' && !isHub && e.button === 0) {
         const r = canvas.getBoundingClientRect();
@@ -2273,7 +2391,7 @@ window.CJ = window.CJ || {};
         tossCap(wx, wy);
       }
     });
-    window.addEventListener('mouseup', (e) => { if (e.button === 2) mouse.rightDown = false; });
+    window.addEventListener('pointerup', (e) => { if (e.button === 2) mouse.rightDown = false; });
 
     if (location.search.includes('audit=1')) auditAllMaps();
 
