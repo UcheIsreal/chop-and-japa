@@ -1607,8 +1607,12 @@ window.CJ = window.CJ || {};
     }
 
     const halfW = viewW / (2 * cam.zoom), halfH = viewH / (2 * cam.zoom);
+    const topPad = (mobilePerf && mode === 'playing') ? 92 / cam.zoom : 0;
+    const botPad = (mobilePerf && mode === 'playing') ? 118 / cam.zoom : 0;
     tx = map.width > halfW * 2 ? clamp(tx, halfW, map.width - halfW) : map.width / 2;
-    ty = map.height > halfH * 2 ? clamp(ty, halfH, map.height - halfH) : map.height / 2;
+    ty = map.height + topPad + botPad > halfH * 2
+      ? clamp(ty, halfH - topPad, map.height - halfH + botPad)
+      : map.height / 2;
 
     cam.x += (tx - cam.x) * Math.min(1, dt * (scouting ? 5.5 : 7.5));
     cam.y += (ty - cam.y) * Math.min(1, dt * (scouting ? 5.5 : 7.5));
@@ -1653,9 +1657,10 @@ window.CJ = window.CJ || {};
     const mood = anyAlert ? 'panic' : anySusp ? 'sweat' : player.eating ? 'eat' : player.reading ? 'read' : isHub ? 'happy' : 'calm';
     const moodChanged = mood !== prevMood;
     prevMood = mood;
+    const playerScreenY = (player.y - cam.y) * cam.zoom + viewH / 2;
     hooks.onHud({
       player, run, map, isHub, save, heat, heatCooling: heat > 0 && !heatSeenRecently,
-      blackoutTimer, scouting, quotaReady: quotaMet(),
+      blackoutTimer, scouting, quotaReady: quotaMet(), playerScreenY,
       activeWeather, weatherMode, activeErrand, lifeRank: getLifeRank(), maxEnergy: getMaxEnergy(),
       nearestItem, nearestPortal, nearestBreaker, nearestInteract, nearestDisguise, nearestDoor,
       mood, moodChanged, anyAlert, anySusp

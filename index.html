@@ -16,7 +16,7 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&family=JetBrains+Mono:wght@700&family=Plus+Jakarta+Sans:wght@600;800&display=swap" />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&family=JetBrains+Mono:wght@700&family=Plus+Jakarta+Sans:wght@600;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&family=JetBrains+Mono:wght@700&family=Plus+Jakarta+Sans:wght@600;800&display=swap" rel="stylesheet" /></noscript>
-  <link rel="stylesheet" href="style.css?v=10" />
+  <link rel="stylesheet" href="style.css?v=11" />
 </head>
 <body>
   <div id="app">
@@ -24,9 +24,16 @@
 
     <!-- IN-GAME HUD -->
     <div id="hud" class="hud hidden">
-      <div class="hud-top">
-        <!-- Left: Portrait + Vitals -->
-        <div class="hud-vitals card-glass">
+      <div class="hud-top" id="hud-top">
+        <!-- Compact 1-tap toggle pill (shown when HUD is collapsed on mobile/touch) -->
+        <button class="hud-mini-pill card-glass" id="btn-hud-expand" type="button" aria-label="Show HUD progress">
+          <span class="mini-dot" id="mini-dot"></span>
+          <span id="mini-text">100% • ₦42.50</span>
+          <span class="mini-chev">▾</span>
+        </button>
+
+        <!-- Left: Portrait + Vitals (tap to collapse on mobile) -->
+        <div class="hud-vitals card-glass hud-collapsible" id="hud-vitals" title="Tap to hide/show HUD">
           <div class="portrait-ring" id="hud-portrait-ring">
             <canvas id="hud-portrait" width="64" height="64"></canvas>
           </div>
@@ -55,10 +62,11 @@
               <span class="blackout-badge hidden" id="hud-blackout">⚡ NEPA</span>
             </div>
           </div>
+          <span class="hud-collapse-hint" aria-hidden="true">▴</span>
         </div>
 
-        <!-- Center: Objective Pill -->
-        <div class="hud-objective card-glass" id="hud-objective">
+        <!-- Center: Objective Pill (tap to collapse on mobile) -->
+        <div class="hud-objective card-glass hud-collapsible" id="hud-objective">
           <div class="obj-meta">
             <span class="region-badge" id="hud-region">LAGOS</span>
             <span class="stage-name" id="hud-stage-name">Akoka Gate</span>
@@ -256,8 +264,8 @@
                 <p>Explore multi-room spaces—from the 6-aisle <strong>Akoka Mega-Mart</strong> and sunset <strong>Lagoon Buka</strong> (complete with VIP terrace, kitchen &amp; restrooms) to <strong>Mama Nkechi's Okpa Estate</strong>, <strong>Odenigbo Fresh-Mart</strong>, and the lantern-lit <strong>Grand Senate Night Market</strong>.</p>
               </div>
               <div class="synopsis-card">
-                <h3>3. Chidi's Growth &amp; IOU Ledger</h3>
-                <p>Chidi grows from panicked student to cocky supermarket sneaker—until he overhears Mama Nkechi's grind and vows to log every item in his phone's <strong>IOU Ledger</strong>, paying every vendor back double on graduation payday.</p>
+                <h3>3. Chidi's Growth &amp; Gbese Book</h3>
+                <p>Chidi grows from panicked student to cocky supermarket sneaker—until he overhears Mama Nkechi's grind and vows to log every item in his phone's <strong>Gbese Book</strong>, paying every vendor back double on graduation payday.</p>
               </div>
               <div class="synopsis-card">
                 <h3>4. Heat Stars &amp; Dance of Shame</h3>
@@ -272,7 +280,7 @@
             <ul class="tips-list">
               <li><strong>Peer Around (<kbd>Right-Click</kbd> or <kbd>V</kbd>):</strong> Hold to smoothly zoom out and look down long supermarket aisles or into VIP rooms before stepping in.</li>
               <li><strong>Trigger "DOWN NEPA!" (<kbd>E</kbd> on ⚡ Breaker):</strong> Cut power for 11 seconds—shutting off all CCTV cameras and shrinking guard vision by 42%!</li>
-              <li><strong>Use Your Phone (<kbd>TAB</kbd>):</strong> Read evolving <em>CampusChat</em> stories, switch <em>Campus FM</em> radio stations (Afrobeat, Highlife, Lo-Fi), inspect your lifetime IOU, and spend <strong>Street Cred</strong> on 5 permanent perks.</li>
+              <li><strong>Use Your Phone (<kbd>TAB</kbd>):</strong> Read evolving <em>CampusChat</em> stories, switch <em>Campus FM</em> radio stations (Afrobeat, Highlife, Lo-Fi), inspect your lifetime Gbese Book, and spend <strong>Street Cred</strong> on 5 permanent perks.</li>
               <li><strong>Hideout Booths:</strong> Step inside blue restroom/storage <code>HIDE</code> booths to turn invisible instantly and cool down wanted stars almost twice as fast!</li>
               <li><strong>Textbook Bluff (<kbd>Q</kbd>) &amp; Bottle Caps (<kbd>F</kbd> / Click):</strong> Read to slow suspicion dramatically; toss caps to pull guards away from hot meals.</li>
             </ul>
@@ -466,7 +474,7 @@
           <canvas id="epilogue-portrait" width="96" height="96"></canvas>
           <p class="epilogue-text">
             Chidi crushed every single exam across both campuses, graduated in Mechanical Engineering with Second Class Upper,
-            and landed his first engineering job. On payday, he walked back into Akoka and rode East to Odenigbo with his phone's IOU Ledger—paying
+            and landed his first engineering job. On payday, he walked back into Akoka and rode East to Odenigbo with his phone's Gbese Book—paying
             every single vendor, supermarket, and buka <strong>double</strong>!
           </p>
         </div>
@@ -486,7 +494,7 @@
   <script defer src="js/maps.js?v=10"></script>
   <script defer src="js/audio.js?v=10"></script>
   <script defer src="js/art.js?v=10"></script>
-  <script defer src="js/game.js?v=10"></script>
-  <script defer src="js/ui.js?v=10"></script>
+  <script defer src="js/game.js?v=11"></script>
+  <script defer src="js/ui.js?v=11"></script>
 </body>
 </html>

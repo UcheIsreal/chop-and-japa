@@ -288,6 +288,8 @@ window.CJ = window.CJ || {};
 
   let lastTasksHtml = '';
   let lastPromptHtml = '';
+  let lastMiniText = '';
+  let hudUserToggled = false;
 
   function renderEncore(enc) {
     const box = $('encore-box');
@@ -525,6 +527,19 @@ window.CJ = window.CJ || {};
     $('btn-mute').addEventListener('click', () => { AUDIO.unlock(); AUDIO.setMuted(!AUDIO.isMuted()); updateMuteLabels(AUDIO.isMuted()); });
     $('btn-pause').addEventListener('click', () => { if (GAME.getMode() === 'playing') GAME.setMode('paused'); });
 
+    // Collapsible mobile top HUD drawer (tap mini-pill to expand, tap bar to hide)
+    const setHudCollapsed = (collapsed) => {
+      hudUserToggled = true;
+      document.body.classList.toggle('hud-collapsed', !!collapsed);
+    };
+    $('btn-hud-expand')?.addEventListener('click', (e) => { e.stopPropagation(); setHudCollapsed(false); });
+    $('hud-vitals')?.addEventListener('click', () => {
+      if (window.innerWidth <= 760 || (window.innerHeight <= 500 && window.innerWidth <= 960)) setHudCollapsed(true);
+    });
+    $('hud-objective')?.addEventListener('click', () => {
+      if (window.innerWidth <= 760 || (window.innerHeight <= 500 && window.innerWidth <= 960)) setHudCollapsed(true);
+    });
+
     $('btn-resume').addEventListener('click', () => GAME.setMode('playing'));
     $('btn-phone-pause').addEventListener('click', () => { renderPhone(); GAME.setMode('phone'); });
     $('btn-restart-pause').addEventListener('click', () => {
@@ -580,7 +595,10 @@ window.CJ = window.CJ || {};
         GAME.touch.sneak = false; GAME.touch.book = false;
         $('tbtn-sneak')?.classList.remove('active');
         $('tbtn-book')?.classList.remove('active');
-        lastTasksHtml = ''; lastPromptHtml = '';
+        lastTasksHtml = ''; lastPromptHtml = ''; lastMiniText = '';
+        if (!hudUserToggled && (window.innerWidth <= 760 || (window.innerHeight <= 500 && window.innerWidth <= 960))) {
+          document.body.classList.add('hud-collapsed');
+        }
         ART.drawPortrait($('hud-portrait'), 'chidi', hub ? 'happy' : 'calm');
       },
       onModeChange(m) {
@@ -596,11 +614,38 @@ window.CJ = window.CJ || {};
         else if (m === 'faint') $('screen-faint').classList.remove('hidden');
         else if (m === 'clear') $('screen-clear').classList.remove('hidden');
       },
-      onHud({ player, run, map, isHub, save, heat, heatCooling, blackoutTimer, scouting, quotaReady, activeWeather, activeErrand, lifeRank, nearestItem, nearestPortal, nearestBreaker, nearestInteract, nearestDisguise, nearestDoor, mood, moodChanged, anyAlert, anySusp }) {
+      onHud({ player, run, map, isHub, save, heat, heatCooling, blackoutTimer, scouting, quotaReady, playerScreenY, activeWeather, activeErrand, lifeRank, nearestItem, nearestPortal, nearestBreaker, nearestInteract, nearestDisguise, nearestDoor, mood, moodChanged, anyAlert, anySusp }) {
         if (moodChanged) ART.drawPortrait($('hud-portrait'), 'chidi', mood);
         $('hud-portrait-ring').className = 'portrait-ring' + (anyAlert ? ' danger' : anySusp ? ' warn' : player.hidden ? ' hidden-mode' : '');
 
         const hp = Math.round(player.hunger);
+        const collapsed = document.body.classList.contains('hud-collapsed');
+        // Gently fade top HUD when Chidi walks right underneath it
+        $('hud-top')?.classList.toggle('fade-under', typeof playerScreenY === 'number' && playerScreenY < (collapsed ? 74 : 178));
+
+        // Update ultra-compact collapsed pill
+        const miniPill = $('btn-hud-expand');
+        const miniDot = $('mini-dot');
+        if (miniPill && miniDot) {
+          miniPill.classList.toggle('ready', !!quotaReady);
+          miniPill.classList.toggle('danger', !!anyAlert);
+          miniDot.className = 'mini-dot' + (!isHub && hp <= 25 ? ' low' : anySusp ? ' warn' : '');
+          let mtxt = '';
+          if (isHub) {
+            mtxt = activeErrand
+              ? `${activeErrand.icon} ${Math.ceil(activeErrand.timeLeft)}s • ₦${fmtNaira(save.bank)}`
+              : `₦${fmtNaira(save.bank)} • 🧠${save.intel || 1}`;
+          } else if (quotaReady) {
+            mtxt = `➜ ${map.exit.label}!`;
+          } else {
+            const mealPart = map.quota.meals > 0 ? ` 🍛${Math.min(run.meals, map.quota.meals)}/${map.quota.meals}` : '';
+            mtxt = `${hp}% • 🥨${Math.min(run.snacks, map.quota.snacks)}/${map.quota.snacks}${mealPart}`;
+          }
+          if (mtxt !== lastMiniText) {
+            lastMiniText = mtxt;
+            $('mini-text').textContent = mtxt;
+          }
+        }
         $('hunger-fill').style.width = `${hp}%`;
         $('hunger-num').textContent = isHub ? 'SAFE' : `${hp}%`;
         document.querySelector('.bar-hunger').classList.toggle('low', !isHub && hp <= 25);
