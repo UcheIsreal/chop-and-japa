@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>CHOP &amp; JAPA — The Sapa Chronicles</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=JetBrains+Mono:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=7" />
+</head>
+<body>
+  <div id="app">
+    <canvas id="game-canvas" aria-label="Chop and Japa campus stealth game"></canvas>
+
+    <!-- IN-GAME HUD -->
+    <div id="hud" class="hud hidden">
+      <div class="hud-top">
+        <!-- Left: Portrait + Vitals -->
+        <div class="hud-vitals card-glass">
+          <div class="portrait-ring" id="hud-portrait-ring">
+            <canvas id="hud-portrait" width="64" height="64"></canvas>
+          </div>
+          <div class="vitals-bars">
+            <div class="vital-row">
+              <span class="vital-label">HUNGER</span>
+              <div class="bar-track bar-hunger">
+                <div class="bar-fill" id="hunger-fill"></div>
+              </div>
+              <span class="vital-num" id="hunger-num">100%</span>
+            </div>
+            <div class="vital-row">
+              <span class="vital-label">STAMINA</span>
+              <div class="bar-track bar-stamina">
+                <div class="bar-fill" id="stamina-fill"></div>
+              </div>
+              <span class="vital-num" id="status-tag">OK</span>
+            </div>
+            <div class="cred-row">
+              <span class="bank-badge" id="hud-bank">₦42.50</span>
+              <span class="cred-badge" id="hud-cred">⚡ 80</span>
+              <span class="int-badge" id="hud-int">🧠1</span>
+              <span class="disguise-badge hidden" id="hud-disguise">👔 STAFF</span>
+              <span class="weather-badge hidden" id="hud-weather">🌧️</span>
+              <span class="scout-badge hidden" id="hud-scout">👁 PEER</span>
+              <span class="blackout-badge hidden" id="hud-blackout">⚡ NEPA</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Center: Objective Pill -->
+        <div class="hud-objective card-glass" id="hud-objective">
+          <div class="obj-meta">
+            <span class="region-badge" id="hud-region">LAGOS</span>
+            <span class="stage-name" id="hud-stage-name">Akoka Gate</span>
+            <span class="iou-pill" id="hud-iou">GBESE ₦0</span>
+          </div>
+          <div class="obj-tasks" id="hud-tasks"></div>
+        </div>
+
+        <!-- Right: GTA Heat Stars + Buttons + Minimap -->
+        <div class="hud-right">
+          <div class="hud-right-bar">
+            <div class="heat-stars hidden" id="heat-stars" title="Campus Heat / Wanted Level">
+              <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+            </div>
+            <div class="hud-icon-btns">
+              <button class="icon-btn icon-btn-phone" id="btn-phone" title="Open Campus Phone (TAB)" aria-label="Phone">📱<span class="phone-dot" id="phone-dot"></span></button>
+              <button class="icon-btn" id="btn-mute" title="Toggle Sound (M)" aria-label="Toggle Sound">🔊</button>
+              <button class="icon-btn" id="btn-pause" title="Pause (P / Esc)" aria-label="Pause">⏸</button>
+            </div>
+          </div>
+          <div class="minimap-wrap card-glass">
+            <canvas id="minimap-canvas" width="176" height="118"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Transient Alert Banner -->
+      <div id="alert-banner" class="alert-banner hidden"></div>
+
+      <!-- GTA-Style Walk-and-Talk Subtitle Toast -->
+      <div id="subtitle-toast" class="subtitle-toast hidden">
+        <strong id="sub-speaker">Seyi</strong>
+        <span id="sub-text"></span>
+      </div>
+
+      <!-- Context Prompt -->
+      <div id="context-prompt" class="context-prompt hidden"></div>
+
+      <!-- Bottom Action Bar (Desktop Keycaps) -->
+      <div class="hud-bottom">
+        <div class="action-bar card-glass">
+          <div class="key-pill"><kbd>WASD</kbd><span>Move</span></div>
+          <div class="key-pill" id="pill-grab"><kbd>E</kbd><span>Use / Eat</span></div>
+          <div class="key-pill" id="pill-buy"><kbd>B</kbd><span>Buy</span></div>
+          <div class="key-pill" id="pill-sneak"><kbd>SPACE</kbd><span>Sneak</span></div>
+          <div class="key-pill" id="pill-sprint"><kbd>SHIFT</kbd><span>Japa</span></div>
+          <div class="key-pill" id="pill-book"><kbd>Q</kbd><span>Book</span></div>
+          <div class="key-pill" id="pill-toss"><kbd>F</kbd><span>Cap ×<strong id="caps-count">5</strong></span></div>
+          <div class="key-pill" id="pill-scout"><kbd>RMB/V</kbd><span>Peer</span></div>
+          <div class="key-pill" id="pill-phone"><kbd>TAB</kbd><span>Phone</span></div>
+        </div>
+      </div>
+
+      <!-- Touch Controls (shown only after actual touch on tablet/phone) -->
+      <div class="touch-controls" id="touch-controls">
+        <div class="joystick-zone" id="joystick-zone">
+          <div class="joystick-base">
+            <div class="joystick-knob" id="joystick-knob"></div>
+          </div>
+        </div>
+        <div class="touch-buttons">
+          <button class="tbtn tbtn-primary" id="tbtn-grab">USE / EAT</button>
+          <div class="touch-row">
+            <button class="tbtn" id="tbtn-sneak">SNEAK</button>
+            <button class="tbtn" id="tbtn-sprint">RUN</button>
+            <button class="tbtn" id="tbtn-scout">PEER</button>
+          </div>
+          <div class="touch-row">
+            <button class="tbtn" id="tbtn-book">BOOK</button>
+            <button class="tbtn" id="tbtn-toss">CAP (<span id="tcaps-count">5</span>)</button>
+            <button class="tbtn" id="tbtn-phone">📱</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHIDI'S CAMPUS SMARTPHONE (TAB) -->
+    <div id="screen-phone" class="overlay phone-overlay hidden">
+      <div class="phone-device">
+        <div class="phone-notch">
+          <span>9:41 AM</span>
+          <span class="phone-speaker"></span>
+          <span>4G 🔋</span>
+        </div>
+        <div class="phone-header">
+          <div>
+            <span class="phone-brand">CHIDI'S CAMPO-OS</span>
+            <h3 id="phone-title">CampusChat</h3>
+          </div>
+          <div class="phone-cred" id="phone-cred">⚡ 80</div>
+          <button class="icon-btn phone-close" id="btn-phone-close" aria-label="Close Phone">✕</button>
+        </div>
+        <div class="phone-tabs phone-tabs-5">
+          <button class="ptab active" data-ptab="pt-life">💼 Life</button>
+          <button class="ptab" data-ptab="pt-chats">💬 Chat</button>
+          <button class="ptab" data-ptab="pt-perks">⚡ Perks</button>
+          <button class="ptab" data-ptab="pt-radio">📻 FM</button>
+          <button class="ptab" data-ptab="pt-iou">📓 Gbese</button>
+        </div>
+        <div class="phone-body">
+          <div id="pt-life" class="ppane active"></div>
+          <div id="pt-chats" class="ppane"></div>
+          <div id="pt-perks" class="ppane"></div>
+          <div id="pt-radio" class="ppane"></div>
+          <div id="pt-iou" class="ppane"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TITLE SCREEN -->
+    <div id="screen-title" class="overlay title-overlay">
+      <div class="title-scrim"></div>
+      <div class="title-content">
+        <div class="title-top-tag">
+          <span class="pill-lagos">LAGOS • AKOKA</span>
+          <span class="dot-sep">✦</span>
+          <span class="pill-east">EAST • ODENIGBO</span>
+          <span class="dot-sep">✦</span>
+          <span class="pill-ver">3.0 LAGOS LIFE EDITION</span>
+        </div>
+        <h1 class="game-logo">
+          <span class="logo-chop">CHOP</span>
+          <span class="logo-amp">&amp;</span>
+          <span class="logo-japa">JAPA</span>
+        </h1>
+        <p class="game-subtitle">THE SAPA CHRONICLES</p>
+        <p class="game-tagline">
+          Start with <strong>₦42.50</strong> across <strong>2 open campus hubs</strong> and <strong>6 huge venues</strong>. Sneak hot food, cut NEPA power, wear disguises in Lagos rain &amp; Harmattan—OR <strong>study, work gigs, upgrade your power &amp; apartment, check the ATM, and pay like an Odogwu!</strong>
+        </p>
+
+        <div class="title-actions">
+          <button class="btn btn-primary btn-lg" id="btn-play">▶ ENTER CAMPUS HUB</button>
+          <button class="btn btn-secondary btn-lg" id="btn-stages">WORLD MAP (6 STAGES)</button>
+          <button class="btn btn-ghost" id="btn-story">STORY &amp; CAST</button>
+        </div>
+
+        <div class="title-controls-strip card-glass">
+          <span><kbd>WASD</kbd> Move</span>
+          <span><kbd>E</kbd> Use / Sneak Food</span>
+          <span><kbd>B</kbd> Buy with Bank Card</span>
+          <span><kbd>RMB</kbd> / <kbd>V</kbd> Peer &amp; Lift Fog</span>
+          <span><kbd>SPACE</kbd> Sneak / Hide</span>
+          <span><kbd>Q</kbd> Fake-Read</span>
+          <span><kbd>F</kbd> / <kbd>CLICK</kbd> Bottle Cap</span>
+          <span><kbd>TAB</kbd> Phone &amp; Perks</span>
+        </div>
+
+        <button class="btn-mini-mute" id="btn-title-mute">🔊 Sound: ON</button>
+      </div>
+    </div>
+
+    <!-- WORLD MAP / STAGE & HUB SELECT MODAL -->
+    <div id="screen-stages" class="overlay modal-overlay hidden">
+      <div class="modal-card modal-wide ankara-frame">
+        <div class="modal-header">
+          <div>
+            <span class="eyebrow">2 OPEN HUBS • 6 HUGE MULTI-ROOM VENUES</span>
+            <h2>Nigeria Campus World Map</h2>
+          </div>
+          <button class="icon-btn" data-close="screen-stages" aria-label="Close">✕</button>
+        </div>
+        <div class="hub-row" id="hub-grid"></div>
+        <div class="stage-grid" id="stage-grid"></div>
+        <div class="modal-footer">
+          <div class="ledger-summary" id="total-ledger-summary">Total Stars: 0 / 18</div>
+          <button class="btn btn-ghost" data-close="screen-stages">← Back</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- STORY & CAST MODAL -->
+    <div id="screen-story" class="overlay modal-overlay hidden">
+      <div class="modal-card modal-wide ankara-frame">
+        <div class="modal-header">
+          <div>
+            <span class="eyebrow">DOSSIER &amp; CHARACTER ARC</span>
+            <h2>Story, Cast &amp; Survival Guide</h2>
+          </div>
+          <button class="icon-btn" data-close="screen-story" aria-label="Close">✕</button>
+        </div>
+        <div class="story-tabs">
+          <button class="tab-btn active" data-tab="tab-synopsis">The Story</button>
+          <button class="tab-btn" data-tab="tab-cast">Meet the Cast (10)</button>
+          <button class="tab-btn" data-tab="tab-tips">Pro Tips</button>
+        </div>
+        <div class="story-body">
+          <div id="tab-synopsis" class="tab-pane active">
+            <div class="synopsis-grid">
+              <div class="synopsis-card">
+                <h3>1. Two Living Campus Hubs</h3>
+                <p>Explore <strong>Akoka Gate (Lagos)</strong> with roaring yellow Danfo traffic, Seyi's hostel banter, and an ATM stuck at ₦42.50—then board the Peace Express Bus East to <strong>Odenigbo Red-Earth Quad</strong>, complete with green hills, Keke Napeps, Mallam Sani's suya stand, and wandering campus goats!</p>
+              </div>
+              <div class="synopsis-card">
+                <h3>2. Six Massive Venues</h3>
+                <p>Explore multi-room spaces—from the 6-aisle <strong>Akoka Mega-Mart</strong> and sunset <strong>Lagoon Buka</strong> (complete with VIP terrace, kitchen &amp; restrooms) to <strong>Mama Nkechi's Okpa Estate</strong>, <strong>Odenigbo Fresh-Mart</strong>, and the lantern-lit <strong>Grand Senate Night Market</strong>.</p>
+              </div>
+              <div class="synopsis-card">
+                <h3>3. Chidi's Growth &amp; IOU Ledger</h3>
+                <p>Chidi grows from panicked student to cocky supermarket sneaker—until he overhears Mama Nkechi's grind and vows to log every item in his phone's <strong>IOU Ledger</strong>, paying every vendor back double on graduation payday.</p>
+              </div>
+              <div class="synopsis-card">
+                <h3>4. Heat Stars &amp; Dance of Shame</h3>
+                <p>Getting caught on CCTV or spotted by Tunde Gist raises your <strong>1★–5★ Campus Heat</strong>. Hide inside bushes, mango shade, or restroom booths until the stars cool off—or get busted and forced into the viral <strong>Dance of Shame</strong> spotlight!</p>
+              </div>
+            </div>
+          </div>
+          <div id="tab-cast" class="tab-pane">
+            <div class="cast-grid" id="cast-grid"></div>
+          </div>
+          <div id="tab-tips" class="tab-pane">
+            <ul class="tips-list">
+              <li><strong>Peer Around (<kbd>Right-Click</kbd> or <kbd>V</kbd>):</strong> Hold to smoothly zoom out and look down long supermarket aisles or into VIP rooms before stepping in.</li>
+              <li><strong>Trigger "DOWN NEPA!" (<kbd>E</kbd> on ⚡ Breaker):</strong> Cut power for 11 seconds—shutting off all CCTV cameras and shrinking guard vision by 42%!</li>
+              <li><strong>Use Your Phone (<kbd>TAB</kbd>):</strong> Read evolving <em>CampusChat</em> stories, switch <em>Campus FM</em> radio stations (Afrobeat, Highlife, Lo-Fi), inspect your lifetime IOU, and spend <strong>Street Cred</strong> on 5 permanent perks.</li>
+              <li><strong>Hideout Booths:</strong> Step inside blue restroom/storage <code>HIDE</code> booths to turn invisible instantly and cool down wanted stars almost twice as fast!</li>
+              <li><strong>Textbook Bluff (<kbd>Q</kbd>) &amp; Bottle Caps (<kbd>F</kbd> / Click):</strong> Read to slow suspicion dramatically; toss caps to pull guards away from hot meals.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <span></span>
+          <button class="btn btn-primary" data-close="screen-story">Got It!</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CUTSCENE DIALOGUE OVERLAY -->
+    <div id="screen-cutscene" class="overlay cutscene-overlay hidden">
+      <div class="cutscene-box ankara-frame">
+        <div class="cutscene-portrait-col">
+          <canvas id="cutscene-portrait" width="112" height="112"></canvas>
+          <span class="cutscene-role" id="cutscene-role">400L STUDENT</span>
+        </div>
+        <div class="cutscene-text-col">
+          <div class="cutscene-header">
+            <span class="cutscene-stage-tag" id="cutscene-stage-tag">STAGE 1 • LAGOS</span>
+            <span class="cutscene-speaker" id="cutscene-speaker">Chidi</span>
+          </div>
+          <p class="cutscene-line" id="cutscene-line"></p>
+          <div class="cutscene-footer">
+            <span class="cutscene-dots" id="cutscene-dots"></span>
+            <div class="cutscene-btns">
+              <button class="btn btn-ghost btn-sm" id="btn-cutscene-skip">Skip</button>
+              <button class="btn btn-primary btn-sm" id="btn-cutscene-next">Next ▸</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAUSE OVERLAY -->
+    <div id="screen-pause" class="overlay modal-overlay hidden">
+      <div class="modal-card modal-sm ankara-frame">
+        <span class="eyebrow">BREATHER</span>
+        <h2>Game Paused</h2>
+        <p class="modal-sub" id="pause-stage-label"></p>
+        <div class="stack-btns">
+          <button class="btn btn-primary" id="btn-resume">▶ Resume</button>
+          <button class="btn btn-secondary" id="btn-phone-pause">📱 Open Phone (Perks &amp; Radio)</button>
+          <button class="btn btn-ghost" id="btn-restart-pause">↻ Restart Stage</button>
+          <button class="btn btn-ghost" id="btn-hub-pause">🚶 Return to Campus Hub</button>
+          <button class="btn btn-ghost" id="btn-stages-pause">🗺 World Map</button>
+          <button class="btn btn-ghost" id="btn-menu-pause">Main Menu</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- STAGE CLEAR OVERLAY -->
+    <div id="screen-clear" class="overlay modal-overlay hidden">
+      <div class="modal-card modal-md ankara-frame">
+        <span class="eyebrow eyebrow-emerald" id="clear-eyebrow">JAPA SUCCESSFUL!</span>
+        <h2 id="clear-title">Belly Full, Dignity Intact!</h2>
+        <div class="stars-row" id="clear-stars"></div>
+        <div class="rank-row">
+          <span class="rank-badge" id="clear-rank">Ghost of Akoka</span>
+          <span class="xp-badge" id="clear-xp">+180 CRED</span>
+        </div>
+
+        <div class="receipt-box">
+          <div class="receipt-head">
+            <span>CHIDI'S SECRET GBESE BOOK</span>
+            <span id="receipt-time">00:48</span>
+          </div>
+          <div class="receipt-items" id="receipt-items"></div>
+          <div class="receipt-total">
+            <span>TOTAL GBESE</span>
+            <span id="receipt-total-val">₦2,100</span>
+          </div>
+        </div>
+
+        <div class="star-breakdown" id="star-breakdown"></div>
+        <p class="arc-note" id="clear-arc-note"></p>
+
+        <div class="modal-footer">
+          <button class="btn btn-ghost" id="btn-clear-replay">↻ Replay</button>
+          <button class="btn btn-ghost" id="btn-clear-hub">Campus Hub</button>
+          <button class="btn btn-primary" id="btn-clear-next">Next Stage ▸</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CAUGHT / DANCE OF SHAME OVERLAY -->
+    <div id="screen-caught" class="overlay caught-overlay hidden">
+      <div class="caught-top">
+        <span class="caught-stamp">CAUGHT RED-HANDED!</span>
+        <h2 class="caught-title">DANCE OF SHAME!</h2>
+        <p class="caught-sub" id="caught-sub"></p>
+      </div>
+      <div class="caught-bottom card-glass">
+        <!-- 3.0 Encore Slip-Away Rhythm Minigame (1x per stage!) -->
+        <div class="encore-box hidden" id="encore-box">
+          <div class="encore-head">
+            <span>🔥 ENCORE SLIP-AWAY (2ND CHANCE!)</span>
+            <span id="encore-score">0/4 Hits • 3 Lives</span>
+          </div>
+          <div class="encore-track" id="encore-track">
+            <div class="encore-zone"></div>
+            <div class="encore-beats" id="encore-beats"></div>
+          </div>
+          <div class="encore-feedback" id="encore-feedback">Press A / W / D / S (or SPACE) as beats enter the gold zone!</div>
+        </div>
+        <div class="dance-controls">
+          <span class="dance-hint">Switch dance moves while the crowd records:</span>
+          <div class="dance-btn-row">
+            <button class="btn btn-dance active" data-move="0"><kbd>A</kbd> Panic Shaku</button>
+            <button class="btn btn-dance" data-move="1"><kbd>W</kbd> Awkward Zanku</button>
+            <button class="btn btn-dance" data-move="2"><kbd>D</kbd> Shy Two-Step</button>
+            <button class="btn btn-dance" data-move="3"><kbd>S</kbd> Legwork Hop</button>
+          </div>
+        </div>
+        <div class="caught-actions">
+          <button class="btn btn-primary" id="btn-caught-retry">↻ Try Again</button>
+          <button class="btn btn-secondary" id="btn-caught-hub">Campus Hub</button>
+          <button class="btn btn-ghost" id="btn-caught-stages">World Map</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- HUNGER FAINT OVERLAY -->
+    <div id="screen-faint" class="overlay modal-overlay hidden">
+      <div class="modal-card modal-sm ankara-frame">
+        <span class="eyebrow eyebrow-coral">SAPA VICTORY</span>
+        <h2>You Fainted from Hunger!</h2>
+        <p class="modal-sub">Your stomach growled louder than the hostel generator. Grab a quick snack or free pure water early next run!</p>
+        <div class="stack-btns">
+          <button class="btn btn-primary" id="btn-faint-retry">↻ Try Again</button>
+          <button class="btn btn-ghost" id="btn-faint-hub">Campus Hub</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- INTERACTIVE NAIJA BANK ATM MODAL -->
+    <div id="screen-atm" class="overlay modal-overlay hidden">
+      <div class="modal-card modal-md atm-frame ankara-frame">
+        <div class="modal-header">
+          <div>
+            <span class="eyebrow eyebrow-emerald">SAPA-FREE MICROFINANCE ATM</span>
+            <h2>Campus Bank Account</h2>
+          </div>
+          <button class="icon-btn" id="btn-atm-close" aria-label="Close ATM">✕</button>
+        </div>
+        <div class="atm-screen">
+          <div class="atm-bal-row">
+            <div>
+              <span class="atm-lbl">CHECKING BALANCE</span>
+              <div class="atm-amount" id="atm-balance">₦42.50</div>
+            </div>
+            <div style="text-align:right">
+              <span class="atm-lbl">SAVINGS (8% / DAY)</span>
+              <div class="atm-sav" id="atm-savings">₦0</div>
+            </div>
+          </div>
+          <div class="atm-rank" id="atm-rank">Rank: Sapa Survivor</div>
+          <p class="atm-note" id="atm-note"></p>
+        </div>
+        <div class="atm-actions">
+          <button class="btn btn-secondary btn-sm" id="btn-atm-dep">+ Save 50%</button>
+          <button class="btn btn-ghost btn-sm" id="btn-atm-wd">Withdraw All</button>
+          <button class="btn btn-primary btn-sm" id="btn-atm-iou">Clear Gbese</button>
+        </div>
+        <div class="atm-log-wrap">
+          <span class="atm-lbl">RECENT BANK ALERTS</span>
+          <div class="atm-log" id="atm-log"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CAMPUS STUDY QUIZ MODAL -->
+    <div id="screen-quiz" class="overlay modal-overlay hidden">
+      <div class="modal-card modal-sm ankara-frame">
+        <span class="eyebrow">STUDY SESSION • BOOST INTELLIGENCE</span>
+        <h2>Quick Brain Drill</h2>
+        <p class="quiz-q" id="quiz-q"></p>
+        <div class="stack-btns" id="quiz-opts"></div>
+        <button class="btn btn-ghost btn-sm" id="btn-quiz-close" style="margin-top:4px">Cancel</button>
+      </div>
+    </div>
+
+    <!-- EPILOGUE OVERLAY (After Stage 6) -->
+    <div id="screen-epilogue" class="overlay modal-overlay hidden">
+      <div class="modal-card modal-md ankara-frame">
+        <span class="eyebrow eyebrow-emerald">SIX MONTHS LATER • GRAND EPILOGUE</span>
+        <h2>Graduate &amp; Debt-Free!</h2>
+        <div class="epilogue-portrait-row">
+          <canvas id="epilogue-portrait" width="96" height="96"></canvas>
+          <p class="epilogue-text">
+            Chidi crushed every single exam across both campuses, graduated in Mechanical Engineering with Second Class Upper,
+            and landed his first engineering job. On payday, he walked back into Akoka and rode East to Odenigbo with his phone's IOU Ledger—paying
+            every single vendor, supermarket, and buka <strong>double</strong>!
+          </p>
+        </div>
+        <div class="epilogue-quote">
+          “Ah-ah, Engineer Chidi! You think we didn't recognize your squeaky palm slippers? Here—take extra meat pie and hot okpa on the house!” — <em>Iya Basira, Adaeze &amp; Mama Nkechi</em>
+        </div>
+        <div class="epilogue-stats" id="epilogue-stats"></div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" id="btn-epi-stages">Explore World Map</button>
+          <button class="btn btn-primary" id="btn-epi-menu">Back to Title</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/data.js?v=9"></script>
+  <script src="js/maps.js?v=7"></script>
+  <script src="js/audio.js?v=7"></script>
+  <script src="js/art.js?v=7"></script>
+  <script src="js/game.js?v=9"></script>
+  <script src="js/ui.js?v=9"></script>
+</body>
+</html>
