@@ -1,16 +1,16 @@
 # CHOP & JAPA — The Sapa Chronicles (3.0)
 
-A playful 2D top-down stealth-comedy and *Lagos Life*-inspired campus survival game set across **Lagos** (*Akoka Gate*) and **Eastern Nigeria** (*Odenigbo Hill*). Built with zero-dependency HTML5 Canvas, CSS, JavaScript, and procedural Web Audio.
+A playful 2D top-down stealth-comedy and *Lagos Life*-inspired campus survival game set across Nigeria's most iconic universities: **UNILAG**, **OAU**, **UI**, **UNN**, **FUTO**, **Covenant University**, and **Babcock University**. Built with zero-dependency HTML5 Canvas, CSS, JavaScript, and procedural Web Audio.
 
 ## Features
-- **2 Open Campus Hub Lobbies:** Free-roam *Akoka Gate & Hostel Plaza* (Lagos) and *Odenigbo Red-Earth Quad* (The East) with live Danfo/Keke/car traffic, strolling students, wandering goats & chickens, ATMs, study spots, rest spots, and timed side-hustle deliveries.
-- **6 Multi-Room Venues:**
-  1. *Iya Basira's Provision Plaza* (Lagos — Morning)
-  2. *Akoka Mega-Mart* (Lagos — 6 aisles, bakery, CCTV, breaker box)
-  3. *Lagoon Buka & Royal Lounge* (Lagos — Sunset waterfront VIP terrace)
-  4. *Mama Nkechi's Okpa Estate* (East — Afternoon red-earth compound)
-  5. *Odenigbo Fresh-Mart & Bakery* (East — Grocery + indoor café lounge)
-  6. *Grand Senate Night Market* (East — Lantern-lit dusk finale)
+- **2 Open Campus Hub Lobbies:** Free-roam *UNILAG New Hall & Love Garden* (Akoka — King Jaja Hall, Danfo traffic, ATM, study spots) and *UNN Freedom Square & FUTO Eziobodo* (Nsukka hills, FUTO Eziobodo / Bukka 9 suya, Keke Napeps, wandering goats), complete with timed side-hustle deliveries.
+- **6 Iconic Nigerian University Stages:**
+  1. **UNILAG** — *Café 2001, Yem-Yem, Iya Moria & Korede Spag* (New Hall / Akoka)
+  2. **OAU** — *New Buka, SUB Commercial Complex & Forks Kitchen* (Ile-Ife — Awo, Angola, Mozambique)
+  3. **UI** — *Awba Dam, Botanical Garden Canteen & Ipaye Cool Spot* (Ibadan — Zik, Indy, Tedder)
+  4. **UNN** — *Chiti's (Akenzua Refectory), 11:45 & Odim Gate* (Nsukka — Franco City, GS Okpa)
+  5. **Covenant University** — *CUSM Shopping Mall, Café 1 & Café 2* (Canaanland, Ota — Daniel & Joseph Halls)
+  6. **Babcock University** — *Babrite Superstore, Guest House & Amphitheatre* (Ilishan-Remo — The Strip, Welch & Mandela Halls)
 - **Level Up in Life:** Start with `₦42.50`. Study & pass quizzes to boost Intelligence, work 8 tiered gigs, earn 8% daily savings interest at the **ATM**, upgrade Power & Housing (with evolving outfits), clear your **Gbese** tab, and press **`B`** to legally buy food right in front of vendors.
 - **Stealth & Immersion:** Wall-occluded raycast vision cones, 1★–5★ Campus Heat, sweeping CCTV, `"DOWN NEPA!"` blackout switches, staff disguises & enforcers, swinging/sliding doors, peer-to-reveal interior fog-of-war (`Right-Click` / `V`), dynamic Lagos rain & Harmattan haze, interactive **Phone** (`TAB`), and the **Dance of Shame** with a 1× *Encore Slip-Away* rhythm minigame.
 

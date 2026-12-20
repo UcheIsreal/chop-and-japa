@@ -314,7 +314,7 @@ window.CJ = window.CJ || {};
     save.bank = Math.round((save.bank - v) * 100) / 100;
     save.totalIou = Math.max(0, Math.round(owed - v));
     save.rep = (save.rep || 0) + Math.max(10, Math.round(v / 120));
-    logBank('DR', v, 'Paid Vendor IOU Tab');
+    logBank('DR', v, 'Cleared Vendor Gbese');
     writeSave(); AUDIO.sfx.upgrade();
     showBanner(save.totalIou === 0 ? '💚 ALL GBESE CLEARED! RESPECT +MAX!' : `💚 PAID ₦${v.toLocaleString()} OFF YOUR GBESE!`, 'info', 2.8);
     return true;
@@ -940,8 +940,16 @@ window.CJ = window.CJ || {};
     for (const f of run.loot) if (!f.paid) save.lootHistory[f.id] = (save.lootHistory[f.id] || 0) + 1;
     writeSave();
 
+    const perfectRanks = [
+      'Ghost of UNILAG',
+      'Great Ife Phantom',
+      'UI Awba Legend',
+      'Certified Okpa Ninja',
+      'Hebron Eagle Shadow',
+      'Babrite VIP Phantom'
+    ];
     const rank = stars === 3
-      ? (map.region === 'east' ? 'Certified Okpa Ninja' : 'Ghost of Akoka')
+      ? (perfectRanks[map.id] || 'Campus Legend')
       : stars === 2 ? 'Smooth Campus Operator' : 'Narrow-Escape Scholar';
 
     const result = {

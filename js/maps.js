@@ -19,9 +19,9 @@ window.CJ = window.CJ || {};
     {
       id: 'lagos',
       region: 'lagos',
-      regionLabel: 'LAGOS HUB',
-      title: 'Akoka Gate & Hostel Plaza',
-      subtitle: 'Explore campus, chat with Seyi, check the ATM, or walk into any Lagos venue.',
+      regionLabel: 'UNILAG HUB',
+      title: 'UNILAG New Hall & Love Garden',
+      subtitle: 'Roam King Jaja Hall & Senate Love Garden, chat with Seyi, check the ATM, or travel to UNILAG, OAU & UI.',
       timeOfDay: 'morning',
       width: 1720,
       height: 1060,
@@ -75,27 +75,27 @@ window.CJ = window.CJ || {};
         { x: 1020, y: 590, r: 36, kind: 'bush' }
       ],
       portals: [
-        { x: 215, y: 315, w: 130, h: 66, type: 'stage', stageIdx: 0, label: 'STAGE 1', title: "Iya Basira's Plaza", color: '#1fa3b1' },
-        { x: 795, y: 298, w: 130, h: 66, type: 'stage', stageIdx: 1, label: 'STAGE 2', title: 'Akoka Mega-Mart', color: '#f7c600' },
-        { x: 1295, y: 315, w: 130, h: 66, type: 'stage', stageIdx: 2, label: 'STAGE 3', title: 'Lagoon Buka Lounge', color: '#f25c3b' },
-        { x: 1458, y: 510, w: 92, h: 105, type: 'hub', hubId: 'east', label: 'EXPRESS BUS', title: 'Ride East → Odenigbo', color: '#36e292' }
+        { x: 215, y: 315, w: 130, h: 66, type: 'stage', stageIdx: 0, label: 'STAGE 1 • UNILAG', title: 'New Hall & 2001', color: '#1fa3b1' },
+        { x: 795, y: 298, w: 130, h: 66, type: 'stage', stageIdx: 1, label: 'STAGE 2 • OAU', title: 'New Buka & SUB', color: '#f7c600' },
+        { x: 1295, y: 315, w: 130, h: 66, type: 'stage', stageIdx: 2, label: 'STAGE 3 • UI', title: 'Awba Dam Canteen', color: '#f25c3b' },
+        { x: 1458, y: 510, w: 92, h: 105, type: 'hub', hubId: 'east', label: 'EXPRESS BUS', title: 'UNN / FUTO & Private →', color: '#36e292' }
       ],
       interactables: [
-        { x: 484, y: 572, kind: 'atm', label: 'Check ATM Balance', msg: 'ATM: "Insufficient Funds. Balance: ₦42.50. Please try again after exams."' },
-        { x: 1179, y: 560, kind: 'board', label: 'Read Noticeboard', msg: 'NOTICE: "Exam Week is ON! Do NOT carry snacks out of Mega-Mart without a receipt. — Oga Musa"' },
-        { x: 1225, y: 942, kind: 'water', label: 'Drink Free Pure Water', msg: 'Ahhh! Chilled campus pure water. Hunger restored (₦0).' },
+        { x: 484, y: 572, kind: 'atm', label: 'Check ATM Balance', msg: 'UNILAG ATM: "Insufficient Funds. Balance: ₦42.50. Please try again after exams."' },
+        { x: 1179, y: 560, kind: 'board', label: 'Senate Love Garden Board', msg: 'NOTICE: "Inter-Varsity Exam Tour ON! UNILAG, OAU, UI, UNN, FUTO, Covenant & Babcock — pay for your food! — Oga Musa"' },
+        { x: 1225, y: 942, kind: 'water', label: 'Drink Free Pure Water', msg: 'Ahhh! Chilled UNILAG sachet water by Moremi axis (₦0).' },
         { x: 778, y: 836, kind: 'errand', label: 'Side-Hustle Delivery (+₦ & CRED)' },
-        { x: 850, y: 920, kind: 'rest', label: 'Rest & Refill Energy (Hostel)' },
-        { x: 1005, y: 825, kind: 'study', label: 'Study & Boost INT (+2 INT)' },
+        { x: 850, y: 920, kind: 'rest', label: 'Rest in King Jaja Hall' },
+        { x: 1005, y: 825, kind: 'study', label: 'Study at Love Garden (+2 INT)' },
         { x: 715, y: 836, kind: 'npc_chat', speaker: 'seyi', name: 'Seyi', label: 'Talk to Seyi', lines: [
-          "Seyi: \"Start with Iya Basira's Plaza on the left, then hit Akoka Mega-Mart in the center!\"",
-          "Seyi: \"Pro tip: Hold RIGHT-CLICK or V to peer down aisles like a pro, and press TAB to open your phone & spend Street Cred!\""
+          "Seyi: \"Start right here at UNILAG Café 2001 & Korede Spag on the left, then catch the Great Ife shuttle to OAU New Buka and UI Botanical Canteen!\"",
+          "Seyi: \"Need legit Naira? Grab the 📦 errand right beside me or open Phone (TAB) → 💼 Life to study, work gigs, and pay like an Odogwu!\""
         ]}
       ],
       traffic: [
-        { y: 58, dir: 1, speed: 125, kind: 'danfo', route: 'YABA / AKOKA', offset: 100 },
+        { y: 58, dir: 1, speed: 125, kind: 'danfo', route: 'UNILAG / YABA', offset: 100 },
         { y: 58, dir: 1, speed: 125, kind: 'car', color: '#e63946', offset: 860 },
-        { y: 118, dir: -1, speed: 140, kind: 'danfo', route: 'OSHODI', offset: 420 },
+        { y: 118, dir: -1, speed: 140, kind: 'danfo', route: 'BARIGA / AKOKA', offset: 420 },
         { y: 118, dir: -1, speed: 140, kind: 'car', color: '#3a86ff', offset: 1240 }
       ],
       walkers: [
@@ -106,11 +106,11 @@ window.CJ = window.CJ || {};
         { x: 580, y: 380, pts: [{ x: 520, y: 390 }, { x: 1140, y: 390 }], variant: 0, speed: 48 }
       ],
       props: [
-        { kind: 'sign', x: 132, y: 196, w: 296, text: "IYA BASIRA'S PLAZA", bg: '#1fa3b1', fg: '#fff6e6' },
-        { kind: 'sign', x: 705, y: 180, w: 310, text: 'AKOKA MEGA-MART', bg: '#f7c600', fg: '#1a1208' },
-        { kind: 'sign', x: 1210, y: 196, w: 300, text: 'LAGOON BUKA LOUNGE', bg: '#f25c3b', fg: '#fff6e6' },
-        { kind: 'sign', x: 705, y: 924, w: 290, text: 'JAJA HALL (YOUR HOSTEL)', bg: '#1f2937', fg: '#ffe055' },
-        { kind: 'sign', x: 1525, y: 442, w: 168, text: 'PEACE BUS → EAST', bg: '#1fb870', fg: '#062415' },
+        { kind: 'sign', x: 132, y: 196, w: 296, text: 'UNILAG • 2001 & KOREDE', bg: '#1fa3b1', fg: '#fff6e6' },
+        { kind: 'sign', x: 705, y: 180, w: 310, text: 'OAU • NEW BUKA & SUB', bg: '#f7c600', fg: '#1a1208' },
+        { kind: 'sign', x: 1210, y: 196, w: 300, text: 'UI • AWBA DAM CANTEEN', bg: '#f25c3b', fg: '#fff6e6' },
+        { kind: 'sign', x: 705, y: 924, w: 290, text: 'KING JAJA HALL • UNILAG', bg: '#1f2937', fg: '#ffe055' },
+        { kind: 'sign', x: 1525, y: 442, w: 168, text: 'BUS → UNN / FUTO', bg: '#1fb870', fg: '#062415' },
         { kind: 'canopy', x: 120, y: 290, w: 320, h: 28, c1: '#f25c3b', c2: '#fff6e6' },
         { kind: 'canopy', x: 1190, y: 290, w: 340, h: 28, c1: '#1fb870', c2: '#fff6e6' },
         { kind: 'palm', x: 75, y: 310, scale: 1.15 },
@@ -121,23 +121,23 @@ window.CJ = window.CJ || {};
         { kind: 'palm', x: 1120, y: 280, scale: 0.95 },
         { kind: 'jerrycans', x: 530, y: 892 },
         { kind: 'gen_smoke', x: 492, y: 885 },
-        { kind: 'danfo_v', x: 1582, y: 486, dir: -1, route: 'EAST BUS' },
+        { kind: 'danfo_v', x: 1582, y: 486, dir: -1, route: 'UNN / OTA' },
         { kind: 'student_npc', x: 965, y: 855, variant: 2 },
         { kind: 'student_npc', x: 1005, y: 855, variant: 3 },
         { kind: 'hub_npc', id: 'seyi', x: 715, y: 854 }
       ],
       dialogue: [
-        { speaker: 'chidi', name: 'Chidi', role: '400L ENGINEERING', text: "Monday morning at Akoka Gate. Exam week has started, my ATM balance is ₦42.50, and Seyi finished the last cup of garri at 2 AM." },
-        { speaker: 'seyi', name: 'Seyi', role: 'ROOMMATE', text: "Welcome to the Akoka Hub! Walk freely around the plaza, inspect the ATM, or walk right up to any of the 3 Lagos spots and press E to start a run." },
-        { speaker: 'seyi', name: 'Seyi', role: 'ROOMMATE', text: "When you're ready for your practicals in the East, hop on the Peace Express Bus on the far right to explore Odenigbo Hill! Also check your phone anytime with TAB." }
+        { speaker: 'chidi', name: 'Chidi', role: '400L UNILAG ENG', text: "Monday morning outside King Jaja Hall & Senate Love Garden. My ATM balance is ₦42.50, and Seyi finished our last garri at 2 AM." },
+        { speaker: 'seyi', name: 'Seyi', role: 'JAJA HALL ROOMMATE', text: "Welcome to the UNILAG Hub! Walk right up to UNILAG Café 2001, catch the shuttle to OAU New Buka or UI Awba Dam Canteen—or earn legit Naira with errands & gigs!" },
+        { speaker: 'seyi', name: 'Seyi', role: 'JAJA HALL ROOMMATE', text: "Ready to tour the East & private universities? Hop on the Express Bus on the far right straight to UNN Freedom Square, FUTO Eziobodo, Covenant & Babcock!" }
       ]
     },
     {
       id: 'east',
       region: 'east',
-      regionLabel: 'EAST HUB',
-      title: 'Odenigbo Red-Earth Quad',
-      subtitle: 'Rolling green hills, red laterite dust, wandering goats, keke traffic, and 3 huge Eastern venues.',
+      regionLabel: 'UNN • FUTO HUB',
+      title: 'UNN Freedom Square & FUTO Eziobodo',
+      subtitle: 'Nsukka green hills, FUTO Eziobodo suya, wandering goats, Keke traffic, and gates to UNN, Covenant & Babcock.',
       timeOfDay: 'afternoon',
       width: 1720,
       height: 1060,
@@ -182,20 +182,20 @@ window.CJ = window.CJ || {};
         { x: 1570, y: 280, r: 48, kind: 'bush' }
       ],
       portals: [
-        { x: 350, y: 286, w: 130, h: 66, type: 'stage', stageIdx: 3, label: 'STAGE 4', title: "Mama Nkechi's Estate", color: '#1fb870' },
-        { x: 795, y: 282, w: 130, h: 66, type: 'stage', stageIdx: 4, label: 'STAGE 5', title: 'Odenigbo Fresh-Mart', color: '#f7c600' },
-        { x: 1235, y: 286, w: 130, h: 66, type: 'stage', stageIdx: 5, label: 'STAGE 6', title: 'Senate Night Market', color: '#f25c3b' },
-        { x: 170, y: 506, w: 92, h: 105, type: 'hub', hubId: 'lagos', label: 'EXPRESS BUS', title: '← Ride Back to Lagos', color: '#36e292' }
+        { x: 350, y: 286, w: 130, h: 66, type: 'stage', stageIdx: 3, label: 'STAGE 4 • UNN', title: "Chiti's & Odim Gate", color: '#1fb870' },
+        { x: 795, y: 282, w: 130, h: 66, type: 'stage', stageIdx: 4, label: 'STAGE 5 • CU', title: 'CUSM & Café 2', color: '#f7c600' },
+        { x: 1235, y: 286, w: 130, h: 66, type: 'stage', stageIdx: 5, label: 'STAGE 6 • BU', title: 'Babrite & Strip', color: '#f25c3b' },
+        { x: 170, y: 506, w: 92, h: 105, type: 'hub', hubId: 'lagos', label: 'EXPRESS BUS', title: '← Ride Back to UNILAG', color: '#36e292' }
       ],
       interactables: [
-        { x: 589, y: 580, kind: 'atm', label: 'Check ATM Balance', msg: 'ATM (East Branch): "Balance is STILL ₦42.50. Even in Enugu, sapa travels fast!"' },
-        { x: 1125, y: 576, kind: 'water', label: 'Drink Free Pure Water', msg: 'Fresh cold water courtesy of Odenigbo Student Union!' },
+        { x: 589, y: 580, kind: 'atm', label: 'Check ATM Balance', msg: 'UNN SUB ATM: "Balance still needs work—study at Freedom Square or deliver Eziobodo Suya!"' },
+        { x: 1125, y: 576, kind: 'water', label: 'Drink Free Pure Water', msg: 'Fresh cold water courtesy of UNN SUB & FUTO Asiabaka Square!' },
         { x: 1472, y: 572, kind: 'errand', label: 'Side-Hustle Delivery (+₦ & CRED)' },
-        { x: 785, y: 545, kind: 'study', label: 'Study Under Mango Tree (+2 INT)' },
-        { x: 930, y: 545, kind: 'rest', label: 'Power Nap & Refill Energy' },
+        { x: 785, y: 545, kind: 'study', label: 'Study at Freedom Square (+2 INT)' },
+        { x: 930, y: 545, kind: 'rest', label: 'Rest by Franco / Hall D' },
         { x: 1540, y: 572, kind: 'npc_chat', speaker: 'sani', name: 'Mallam Sani', label: 'Chat with Mallam Sani', lines: [
-          "Mallam Sani: \"Welcome to Odenigbo, young engineer! Mama Nkechi's okpa smells heavenly this afternoon.\"",
-          "Mallam Sani: \"Watch out for Tunde Gist at the Senate Night Market—he films faster than Oga Musa blows his whistle!\""
+          "Mallam Sani: \"Welcome to UNN Freedom Square & FUTO Eziobodo! Whether you rep Nsukka, Owerri Ihiagwa, or Bukka 9, grab hot suya first!\"",
+          "Mallam Sani: \"From here you can visit UNN Chiti's & Odim Gate, Covenant's CUSM & Café 2, or Babcock's Babrite & Amphitheatre!\""
         ]}
       ],
       traffic: [
@@ -220,12 +220,12 @@ window.CJ = window.CJ || {};
         { kind: 'zinc_roof', x: 270, y: 192, w: 290, h: 36, color: '#9c3d28' },
         { kind: 'zinc_roof', x: 710, y: 188, w: 300, h: 36, color: '#1e6e7c' },
         { kind: 'zinc_roof', x: 1150, y: 192, w: 300, h: 36, color: '#276744' },
-        { kind: 'sign', x: 278, y: 168, w: 274, text: "MAMA NKECHI'S ESTATE", bg: '#1fb870', fg: '#fff6e6' },
-        { kind: 'sign', x: 720, y: 164, w: 280, text: 'ODENIGBO FRESH-MART', bg: '#f7c600', fg: '#1a1208' },
-        { kind: 'sign', x: 1160, y: 168, w: 280, text: 'SENATE NIGHT MARKET', bg: '#f25c3b', fg: '#fff6e6' },
-        { kind: 'sign', x: 28, y: 440, w: 158, text: '← BUS TO LAGOS', bg: '#1fb870', fg: '#062415' },
-        { kind: 'sign', x: 1470, y: 470, w: 142, text: 'MALLAM SANI SUYA', bg: '#c85a32', fg: '#fff6e6' },
-        { kind: 'danfo_v', x: 72, y: 482, dir: 1, route: 'LAGOS' },
+        { kind: 'sign', x: 278, y: 168, w: 274, text: "UNN • CHITI'S & ODIM", bg: '#1fb870', fg: '#fff6e6' },
+        { kind: 'sign', x: 720, y: 164, w: 280, text: 'COVENANT • CUSM & CAFÉ 2', bg: '#f7c600', fg: '#1a1208' },
+        { kind: 'sign', x: 1160, y: 168, w: 280, text: 'BABCOCK • BABRITE', bg: '#f25c3b', fg: '#fff6e6' },
+        { kind: 'sign', x: 28, y: 440, w: 158, text: '← BUS TO UNILAG', bg: '#1fb870', fg: '#062415' },
+        { kind: 'sign', x: 1458, y: 470, w: 166, text: 'FUTO EZIOBODO SUYA', bg: '#c85a32', fg: '#fff6e6' },
+        { kind: 'danfo_v', x: 72, y: 482, dir: 1, route: 'UNILAG' },
         { kind: 'mango_canopy', x: 856, y: 542, r: 94 },
         { kind: 'palm', x: 80, y: 780, scale: 1.1 },
         { kind: 'palm', x: 1630, y: 780, scale: 1.1 },
@@ -235,25 +235,26 @@ window.CJ = window.CJ || {};
         { kind: 'hub_npc', id: 'sani', x: 1540, y: 488 }
       ],
       dialogue: [
-        { speaker: 'chidi', name: 'Chidi', role: '400L ENGINEERING', text: "Odenigbo Hill! Red laterite earth, rolling green hills, wandering goats, and keke napeps humming down the avenue." },
-        { speaker: 'sani', name: 'Mallam Sani', role: 'SUYA MASTER', text: "Welcome East, my friend! Explore the quad, chat with me by the suya grill, and visit Mama Nkechi's Estate, Fresh-Mart, or the Senate Night Market." }
+        { speaker: 'chidi', name: 'Chidi', role: '400L ENGINEERING', text: "UNN Freedom Square & FUTO Eziobodo! Nsukka red earth, green hills, Bukka 9 vibes, and yellow Keke Napeps humming past Odim Gate." },
+        { speaker: 'sani', name: 'Mallam Sani', role: 'FUTO EZIOBODO SUYA', text: "Welcome East, engineer! Explore Freedom Square, run suya errands for real Naira, and visit UNN Chiti's, Covenant University, or Babcock University!" }
       ]
     }
   ];
 
   // ===========================================================================
-  // 6 HUGE, MULTI-ROOM EXPLORABLE STAGES (3 LAGOS + 3 THE EAST)
+  // 6 ICONIC NIGERIAN UNIVERSITY STAGES
+  // 1: UNILAG | 2: OAU | 3: UI | 4: UNN | 5: COVENANT | 6: BABCOCK
   // ===========================================================================
   const STAGES = [
     // -------------------------------------------------------------------------
-    // STAGE 1: LAGOS — IYA BASIRA'S PROVISION PLAZA (1840 x 1200)
+    // STAGE 1: UNILAG — NEW HALL: CAFÉ 2001, IYA MORIA & KOREDE SPAG
     // -------------------------------------------------------------------------
     {
-      id: 0, number: 1, region: 'lagos', regionLabel: 'LAGOS', hubId: 'lagos',
-      title: "Iya Basira's Provision Plaza",
-      location: 'Akoka Gate, Lagos',
+      id: 0, number: 1, region: 'lagos', regionLabel: 'UNILAG', hubId: 'lagos',
+      title: 'UNILAG: Café 2001 & Korede Spag',
+      location: 'New Hall / Akoka, UNILAG',
       timeOfDay: 'morning',
-      description: 'Sprawling corner mini-mart, outdoor dining cool spot, cold-drinks storeroom, and a sneaky back delivery alley. Slip out to the Danfo!',
+      description: 'UNILAG New Hall food court! Slip past Yem-Yem shelves, Iya Moria cold room, and Korede Spag courtyard by Moremi Garden—then bolt to UNILAG Main Gate!',
       difficulty: 'Warm-Up',
       width: 1840, height: 1200,
       quota: { snacks: 5, meals: 0 },
@@ -261,7 +262,7 @@ window.CJ = window.CJ || {};
       baseXp: 140,
       startCaps: 5, startHunger: 78, hungerDrain: 0.72, parTime: 95,
       spawn: { x: 165, y: 1050 },
-      exit: { x: 76, y: 204, w: 136, h: 78, label: 'DANFO EXIT' },
+      exit: { x: 76, y: 204, w: 136, h: 78, label: 'UNILAG GATE' },
       zones: [
         { x: 0, y: 0, w: 1840, h: 152, kind: 'asphalt' },
         { x: 0, y: 152, w: 1840, h: 20, kind: 'kerb_lagos' },
@@ -329,7 +330,7 @@ window.CJ = window.CJ || {};
         { x: 1674, y: 560, label: 'Cut Generator Power' }
       ],
       disguises: [
-        { x: 1480, y: 400, kind: 'apron', label: 'Staff Apron' }
+        { x: 1480, y: 400, kind: 'apron', label: '2001 Staff Apron' }
       ],
       doors: [
         { x: 380, y: 454, w: 26, h: 146, horiz: false, style: 'glass' },
@@ -338,22 +339,22 @@ window.CJ = window.CJ || {};
         { x: 600, y: 786, w: 150, h: 28, horiz: true, style: 'wood' }
       ],
       rooms: [
-        { x: 1100, y: 280, w: 478, h: 280, label: 'COLD STOREROOM' }
+        { x: 1100, y: 280, w: 478, h: 280, label: 'IYA MORIA COLD ROOM' }
       ],
       interactables: [
         { x: 1525, y: 318, kind: 'water', label: 'Free Pure Water' },
-        { x: 455, y: 325, kind: 'poster', label: 'Read Wall Sign', msg: 'SIGN: "NO CREDIT TODAY! EVEN IF YOU ARE 400L ENGINEERING!"' }
+        { x: 455, y: 325, kind: 'poster', label: 'Read New Hall Sign', msg: 'SIGN: "NO CREDIT AT CAFÉ 2001! EVEN IF YOU STAY IN NEW HALL OR KING JAJA!"' }
       ],
       items: [
         { x: 625, y: 356, food: 'gala' },
         { x: 625, y: 506, food: 'chinchin' },
-        { x: 625, y: 642, food: 'chips' },
+        { x: 625, y: 642, food: 'agege' },
         { x: 930, y: 356, food: 'meatpie' },
         { x: 925, y: 556, food: 'puffpuff' },
         { x: 1230, y: 382, food: 'zobo' },
         { x: 1350, y: 382, food: 'malt' },
-        { x: 1466, y: 628, food: 'donut' },
-        { x: 1366, y: 768, food: 'meatpie' },
+        { x: 1466, y: 628, food: 'spag' },
+        { x: 1366, y: 768, food: 'spag' },
         { x: 318, y: 480, food: 'gala' }
       ],
       capPickups: [
@@ -402,8 +403,8 @@ window.CJ = window.CJ || {};
         }
       ],
       traffic: [
-        { y: 52, dir: 1, speed: 130, kind: 'danfo', route: 'YABA / AKOKA', offset: 200 },
-        { y: 108, dir: -1, speed: 145, kind: 'danfo', route: 'OSHODI', offset: 950 },
+        { y: 52, dir: 1, speed: 130, kind: 'danfo', route: 'UNILAG / YABA', offset: 200 },
+        { y: 108, dir: -1, speed: 145, kind: 'danfo', route: 'BARIGA / AKOKA', offset: 950 },
         { y: 52, dir: 1, speed: 130, kind: 'car', color: '#f4a261', offset: 1120 }
       ],
       walkers: [
@@ -411,12 +412,12 @@ window.CJ = window.CJ || {};
         { x: 680, y: 1090, pts: [{ x: 460, y: 1090 }, { x: 1380, y: 1090 }], variant: 2, speed: 42 }
       ],
       storyBeats: [
-        { x: 600, y: 520, r: 160, speaker: 'Chidi', text: "Hold RIGHT-CLICK or V anytime to peer further down the aisle before turning a corner." },
-        { x: 1340, y: 420, r: 140, speaker: 'Seyi (Earbud)', text: "Nice! You found the cold-drinks storeroom. Cold Zobo and Malt are right by the fridges." }
+        { x: 600, y: 520, r: 160, speaker: 'Chidi', text: "Café 2001 & Yem-Yem aisles! Fresh UNILAG bread on the shelf—and Korede Spag out on the Moremi Garden patio!" },
+        { x: 1340, y: 420, r: 140, speaker: 'Seyi (Earbud)', text: "You found the Iya Moria cold room! Cold Zobo, Malt, and a staff apron are right inside." }
       ],
       props: [
-        { kind: 'sign', x: 400, y: 238, w: 300, text: "IYA BASIRA'S MINI-MART", bg: '#f7c600', fg: '#1a1208' },
-        { kind: 'sign', x: 1140, y: 238, w: 260, text: 'COLD ROOM & DRINKS', bg: '#1fa3b1', fg: '#fff6e6' },
+        { kind: 'sign', x: 400, y: 238, w: 300, text: 'YEM-YEM & CAFÉ 2001', bg: '#f7c600', fg: '#1a1208' },
+        { kind: 'sign', x: 1140, y: 238, w: 260, text: 'IYA MORIA COLD ROOM', bg: '#1fa3b1', fg: '#fff6e6' },
         { kind: 'canopy', x: 380, y: 294, w: 340, h: 30, c1: '#f25c3b', c2: '#fff6e6' },
         { kind: 'canopy', x: 1112, y: 556, w: 452, h: 30, c1: '#1fb870', c2: '#fff6e6' },
         { kind: 'jerrycans', x: 1656, y: 615 },
@@ -429,21 +430,21 @@ window.CJ = window.CJ || {};
         { kind: 'student_npc', x: 1288, y: 646, variant: 3 }
       ],
       dialogue: [
-        { speaker: 'chidi', name: 'Chidi', role: '400L ENGINEERING', text: "Iya Basira expanded her spot into a whole plaza! Mini-mart, cold storeroom, outdoor cool spot, and a generator out back." },
-        { speaker: 'seyi', name: 'Seyi (Phone)', role: 'ROOMMATE', text: "Snatch 5 quick snacks—or 7 for a Street Cred bonus—and bolt to the Danfo Exit. Try sneaking out back to flip her generator if things get tight!" }
+        { speaker: 'chidi', name: 'Chidi', role: '400L UNILAG ENG', text: "New Hall & Café 2001! Yem-Yem shelves on the left, Iya Moria cold room on the right, and Korede Spag by Moremi Garden!" },
+        { speaker: 'seyi', name: 'Seyi (Phone)', role: 'JAJA HALL ROOMMATE', text: "Grab 5 quick items (or pay cleanly with B if you earned Naira!) and bolt to UNILAG Main Gate. Flip the generator out back if things heat up!" }
       ],
-      arcNote: "Chapter 1: Chidi slips onto the yellow Danfo with pockets rustling and his textbook tucked tight. Next stop: the big supermarket!"
+      arcNote: "Chapter 1 (UNILAG): Out past Dan-Fodio Blvd with Korede Spag in hand! Next stop on the exchange tour: Great Ife — OAU!"
     },
 
     // -------------------------------------------------------------------------
-    // STAGE 2: LAGOS — AKOKA MEGA-MART & SUPERMARKET (2000 x 1280) — NEW!
+    // STAGE 2: OAU (OBAFEMI AWOLOWO UNIVERSITY) — NEW BUKA & SUB SUPERSTORE
     // -------------------------------------------------------------------------
     {
-      id: 1, number: 2, region: 'lagos', regionLabel: 'LAGOS', hubId: 'lagos',
-      title: 'Akoka Mega-Mart',
-      location: 'Yaba / Akoka Rd, Lagos',
+      id: 1, number: 2, region: 'lagos', regionLabel: 'OAU • IFE', hubId: 'lagos',
+      title: 'OAU: New Buka & SUB Complex',
+      location: 'Ile-Ife, Obafemi Awolowo Univ.',
       timeOfDay: 'morning',
-      description: 'A massive campus supermarket with 6 stocked grocery aisles, warm bakery counter, checkout lanes, sweeping CCTV cameras, and a backroom breaker box!',
+      description: 'Great Ife! Explore OAU’s sprawling SUB Commercial Complex & New Buka—6 grocery aisles, Forks & Luxury Kitchen deli, CCTV cameras, and Awo/ETF backroom!',
       difficulty: 'Moderate',
       width: 2000, height: 1280,
       quota: { snacks: 6, meals: 0 },
@@ -451,7 +452,7 @@ window.CJ = window.CJ || {};
       baseXp: 190,
       startCaps: 6, startHunger: 78, hungerDrain: 0.76, parTime: 115,
       spawn: { x: 990, y: 1165 },
-      exit: { x: 118, y: 1090, w: 148, h: 80, label: 'CAR PARK EXIT' },
+      exit: { x: 118, y: 1090, w: 148, h: 80, label: 'MAYFAIR GATE' },
       zones: [
         // Top back-alley delivery lane
         { x: 0, y: 0, w: 2000, h: 170, kind: 'concrete_dark' },
@@ -521,11 +522,11 @@ window.CJ = window.CJ || {};
         { x: 990, y: 234, baseAngle: Math.PI * 0.5, sweep: 1.05, speed: 0.75, range: 280, fov: 0.65 }
       ],
       breakers: [
-        { x: 430, y: 382, label: 'Flip Supermarket Breaker' },
+        { x: 430, y: 382, label: 'Flip SUB Complex Breaker' },
         { x: 1805, y: 310, label: 'Cut Exterior Fuse Box' }
       ],
       disguises: [
-        { x: 380, y: 348, kind: 'vest', label: 'Mega-Mart Staff Vest' }
+        { x: 380, y: 348, kind: 'vest', label: 'OAU SUB Staff Vest' }
       ],
       doors: [
         { x: 860, y: 906, w: 260, h: 28, horiz: true, style: 'glass' },
@@ -534,12 +535,12 @@ window.CJ = window.CJ || {};
         { x: 1734, y: 516, w: 26, h: 144, horiz: false, style: 'wood' }
       ],
       rooms: [
-        { x: 254, y: 212, w: 394, h: 216, label: 'STAFF BACKROOM' },
-        { x: 1290, y: 212, w: 456, h: 250, label: 'BAKERY & DELI' }
+        { x: 254, y: 212, w: 394, h: 216, label: 'AWO / ETF BACKROOM' },
+        { x: 1290, y: 212, w: 456, h: 250, label: 'NEW BUKA DELI' }
       ],
       interactables: [
-        { x: 700, y: 255, kind: 'water', label: 'Staff Water Dispenser' },
-        { x: 1090, y: 958, kind: 'atm', label: 'Mega-Mart ATM', msg: 'ATM: "₦42.50. Would you like a paper receipt for your tears?"' }
+        { x: 700, y: 255, kind: 'water', label: 'SUB Water Dispenser' },
+        { x: 1090, y: 958, kind: 'atm', label: 'OAU SUB ATM', msg: 'OAU ATM: "Great Ife! Check your real balance here or save 50% at 8%/day."' }
       ],
       items: [
         { x: 515, y: 580, food: 'gala' },
@@ -609,7 +610,7 @@ window.CJ = window.CJ || {};
         }
       ],
       traffic: [
-        { y: 1190, dir: 1, speed: 140, kind: 'danfo', route: 'YABA', offset: 300 },
+        { y: 1190, dir: 1, speed: 140, kind: 'danfo', route: 'CAMPUS GATE / MAYFAIR', offset: 300 },
         { y: 1190, dir: 1, speed: 140, kind: 'car', color: '#f7c600', offset: 1200 }
       ],
       walkers: [
@@ -617,14 +618,14 @@ window.CJ = window.CJ || {};
         { x: 1470, y: 500, pts: [{ x: 1470, y: 500 }, { x: 1470, y: 760 }], variant: 3, speed: 36 }
       ],
       storyBeats: [
-        { x: 990, y: 860, r: 150, speaker: 'Chidi', text: "Whoa, look at all six aisles... and the bakery smells like fresh Agege bread! Stay out of those sweeping CCTV beams." },
-        { x: 460, y: 360, r: 150, speaker: 'Seyi (Earbud)', text: "The breaker box is right there in the backroom! Press E to kill the CCTV cameras and shout DOWN NEPA!" }
+        { x: 990, y: 860, r: 150, speaker: 'Chidi', text: "Great Ife! Six full OAU SUB aisles, Forks & Luxury Kitchen inside New Buka, and sweeping CCTV cameras!" },
+        { x: 460, y: 360, r: 150, speaker: 'Seyi (Earbud)', text: "The breaker box AND a Staff Vest are inside the Awo/ETF backroom! Kill CCTV and shout DOWN NEPA!" }
       ],
       props: [
-        { kind: 'sign', x: 430, y: 878, w: 360, text: 'AKOKA MEGA-MART • OPEN', bg: '#f7c600', fg: '#1a1208' },
-        { kind: 'sign', x: 1380, y: 278, w: 220, text: 'HOT BAKERY & DELI', bg: '#f25c3b', fg: '#fff6e6' },
-        { kind: 'sign', x: 300, y: 196, w: 220, text: 'STAFF BACKROOM', bg: '#1f2937', fg: '#ffe055' },
-        { kind: 'sign', x: 800, y: 170, w: 220, text: 'DELIVERY EXIT', bg: '#1fb870', fg: '#062415' },
+        { kind: 'sign', x: 430, y: 878, w: 360, text: 'OAU SUB & NEW BUKA', bg: '#f7c600', fg: '#1a1208' },
+        { kind: 'sign', x: 1380, y: 278, w: 220, text: 'FORKS & LUXURY DELI', bg: '#f25c3b', fg: '#fff6e6' },
+        { kind: 'sign', x: 300, y: 196, w: 220, text: 'AWO / ETF BACKROOM', bg: '#1f2937', fg: '#ffe055' },
+        { kind: 'sign', x: 800, y: 170, w: 220, text: 'ANGOLA / MOZA EXIT', bg: '#1fb870', fg: '#062415' },
         { kind: 'steam', x: 1490, y: 332 },
         { kind: 'steam', x: 1560, y: 332 },
         { kind: 'palm', x: 75, y: 280, scale: 1.1 },
@@ -633,29 +634,29 @@ window.CJ = window.CJ || {};
         { kind: 'palm', x: 1925, y: 880, scale: 1.1 }
       ],
       dialogue: [
-        { speaker: 'adaeze', name: 'Adaeze', role: 'MEGA-MART SUPERVISOR', text: "All right team, fresh Agege bread and shawarma are out. Keep those CCTV cameras rolling—rumor says a 400L snack bandit is on campus!" },
-        { speaker: 'chidi', name: 'Chidi', role: '400L ENGINEERING', text: "Snack bandit?! I prefer 'unfunded scholar with an IOU ledger.' Six full aisles to explore—let's check the bakery and the side entrance." }
+        { speaker: 'adaeze', name: 'Adaeze', role: 'OAU SUB SUPERVISOR', text: "Great Ife! Fresh bread and shawarma are out at New Buka & SUB—keep the CCTV rolling so nobody slips out toward Mayfair Gate!" },
+        { speaker: 'chidi', name: 'Chidi', role: '400L ENGINEERING', text: "From UNILAG to Obafemi Awolowo University! Awo Hall boys gave me the full layout—let's scout New Buka Deli and the backroom breaker." }
       ],
-      arcNote: "Chapter 2: Out of the Mega-Mart with a warm loaf of Agege bread. Campus Gist TV is already asking questions!"
+      arcNote: "Chapter 2 (OAU): Out past Mayfair Gate with pockets warm from New Buka! Next stop: the Premier University — UI Ibadan!"
     },
 
     // -------------------------------------------------------------------------
-    // STAGE 3: LAGOS — LAGOON BUKA & ROYAL LOUNGE (1960 x 1280, SUNSET)
+    // STAGE 3: UI (UNIVERSITY OF IBADAN) — AWBA DAM & BOTANICAL GARDEN CANTEEN
     // -------------------------------------------------------------------------
     {
-      id: 2, number: 3, region: 'lagos', regionLabel: 'LAGOS', hubId: 'lagos',
-      title: 'Lagoon Buka & Royal Lounge',
-      location: 'Akoka Waterfront, Lagos',
+      id: 2, number: 3, region: 'lagos', regionLabel: 'UI • IBADAN', hubId: 'lagos',
+      title: 'UI: Awba Dam & Botanical Canteen',
+      location: 'University of Ibadan, Oyo',
       timeOfDay: 'sunset',
-      description: 'Huge golden-hour waterfront restaurant! Main dining hall, lagoon-view VIP terrace, steaming Jollof kitchen, and back service corridor. Master the Dine & Dash!',
+      description: 'Golden sunset over UI’s Awba Dam! Master Dine & Dash at the legendary Botanical Garden Pounded Yam Canteen, Ipaye Cool Spot, and Zik/Indy kitchen!',
       difficulty: 'Moderate',
       width: 1960, height: 1280,
       quota: { snacks: 4, meals: 2 },
-      sideGoal: { id: 'egusi', text: 'Eat the VIP Egusi & Pounded Yam', xp: 90, foodId: 'egusi' },
+      sideGoal: { id: 'egusi', text: 'Eat Botanical Pounded Yam', xp: 90, foodId: 'egusi' },
       baseXp: 230,
       startCaps: 6, startHunger: 74, hungerDrain: 0.8, parTime: 130,
       spawn: { x: 250, y: 1120 },
-      exit: { x: 176, y: 230, w: 96, h: 138, label: 'DANFO EXIT' },
+      exit: { x: 176, y: 230, w: 96, h: 138, label: 'AGBOWO EXIT' },
       zones: [
         { x: 0, y: 0, w: 1960, h: 146, kind: 'lagoon' },
         { x: 0, y: 146, w: 1960, h: 24, kind: 'concrete_dark' },
@@ -719,10 +720,10 @@ window.CJ = window.CJ || {};
         { x: 560, y: 1130, r: 44, kind: 'bush' }
       ],
       breakers: [
-        { x: 1874, y: 950, label: 'Cut Lounge Generator' }
+        { x: 1874, y: 950, label: 'Cut Canteen Generator' }
       ],
       disguises: [
-        { x: 1680, y: 745, kind: 'apron', label: 'Waiter Apron' }
+        { x: 1680, y: 745, kind: 'apron', label: 'Botanical Canteen Apron' }
       ],
       doors: [
         { x: 1326, y: 460, w: 26, h: 150, horiz: false, style: 'wood' },
@@ -730,12 +731,12 @@ window.CJ = window.CJ || {};
         { x: 380, y: 692, w: 26, h: 138, horiz: false, style: 'glass' }
       ],
       rooms: [
-        { x: 1340, y: 274, w: 456, h: 526, label: 'JOLLOF KITCHEN' },
-        { x: 1340, y: 800, w: 456, h: 220, label: 'RESTROOMS' }
+        { x: 1340, y: 274, w: 456, h: 526, label: 'ZIK & INDY KITCHEN' },
+        { x: 1340, y: 800, w: 456, h: 220, label: 'TEDDER RESTROOMS' }
       ],
       interactables: [
-        { x: 1390, y: 860, kind: 'water', label: 'Restroom Wash Basin / Water' },
-        { x: 740, y: 196, kind: 'poster', label: 'Admire Lagoon View', msg: 'The golden sunset bounces off the Lagos Lagoon. Almost makes you forget MTH 402 tomorrow…' }
+        { x: 1390, y: 860, kind: 'water', label: 'Wash Basin / Cold Water' },
+        { x: 740, y: 196, kind: 'poster', label: 'Admire Awba Dam Sunset', msg: 'Golden sunset ripples over UI’s Awba Dam. Zikites & Indyites are singing across the lawn!' }
       ],
       items: [
         // 3 Dine & Dash hot meals (need 2!)
@@ -807,23 +808,23 @@ window.CJ = window.CJ || {};
         }
       ],
       traffic: [
-        { x: 48, dir: 1, speed: 120, kind: 'danfo_v', route: 'AKOKA', offset: 120 },
-        { x: 108, dir: -1, speed: 135, kind: 'danfo_v', route: 'BARIGA', offset: 680 }
+        { x: 48, dir: 1, speed: 120, kind: 'danfo_v', route: 'AGBOWO', offset: 120 },
+        { x: 108, dir: -1, speed: 135, kind: 'danfo_v', route: 'UI SUB / OJOO', offset: 680 }
       ],
       walkers: [
         { x: 640, y: 760, pts: [{ x: 640, y: 560 }, { x: 640, y: 940 }], variant: 2, speed: 34 },
         { x: 1270, y: 600, pts: [{ x: 1270, y: 540 }, { x: 1270, y: 920 }], variant: 0, speed: 38 }
       ],
       storyBeats: [
-        { x: 740, y: 420, r: 160, speaker: 'Chidi', text: "The VIP Lagoon Terrace! That steaming Egusi & Pounded Yam is calling my name—just watch Adaeze's patrol." },
-        { x: 1500, y: 900, r: 140, speaker: 'Seyi (Earbud)', text: "Smart! Those restroom stalls make awesome hiding booths if Heat spikes." }
+        { x: 740, y: 420, r: 160, speaker: 'Chidi', text: "Awba Dam VIP Terrace! That legendary UI Botanical Garden Pounded Yam is right there—watch Adaeze!" },
+        { x: 1500, y: 900, r: 140, speaker: 'Seyi (Earbud)', text: "Smart! Those Tedder/Mellanby restroom booths cool down Heat stars almost twice as fast." }
       ],
       props: [
         { kind: 'boat', x: 640, y: 62 },
         { kind: 'boat', x: 1480, y: 74 },
-        { kind: 'sign', x: 400, y: 458, w: 230, text: 'VIP LAGOON TERRACE', bg: '#f7c600', fg: '#1a1208' },
-        { kind: 'sign', x: 1440, y: 232, w: 250, text: 'JOLLOF KITCHEN', bg: '#f25c3b', fg: '#fff6e6' },
-        { kind: 'sign', x: 1420, y: 785, w: 190, text: 'RESTROOMS (HIDE)', bg: '#1f2937', fg: '#36e292' },
+        { kind: 'sign', x: 400, y: 458, w: 250, text: 'AWBA DAM VIP TERRACE', bg: '#f7c600', fg: '#1a1208' },
+        { kind: 'sign', x: 1440, y: 232, w: 260, text: 'BOTANICAL CANTEEN', bg: '#f25c3b', fg: '#fff6e6' },
+        { kind: 'sign', x: 1420, y: 785, w: 205, text: 'TEDDER RESTROOMS', bg: '#1f2937', fg: '#36e292' },
         { kind: 'string_lights', x1: 390, y1: 240, x2: 1230, y2: 470 },
         { kind: 'string_lights', x1: 390, y1: 520, x2: 1320, y2: 760 },
         { kind: 'string_lights', x1: 390, y1: 980, x2: 1320, y2: 760 },
@@ -840,21 +841,21 @@ window.CJ = window.CJ || {};
         { kind: 'student_npc', x: 1160, y: 606, variant: 3 }
       ],
       dialogue: [
-        { speaker: 'chidi', name: 'Chidi', role: '400L ENGINEERING', text: "Final night in Lagos before the bus East! Lagoon Buka's Royal Lounge is gigantic—terrace, dining hall, kitchen, and restrooms." },
-        { speaker: 'seyi', name: 'Seyi (Phone)', role: 'ROOMMATE', text: "Grab 4 snacks AND finish 2 hot meals! Hold E to eat; your progress stays saved if you duck behind your book or into a restroom booth." }
+        { speaker: 'chidi', name: 'Chidi', role: '400L ENGINEERING', text: "University of Ibadan at sunset! Awba Dam shimmering out back, Ipaye Cool Spot vibes, and the famous Botanical Garden pounded yam canteen!" },
+        { speaker: 'seyi', name: 'Seyi (Phone)', role: 'JAJA HALL ROOMMATE', text: "Grab 4 snacks AND finish 2 hot meals—or press B to pay with bank cash—then bolt straight out toward Agbowo Gate!" }
       ],
-      arcNote: "Chapter 3: Lagos conquered! At dawn, Chidi climbs aboard the Peace Express Bus heading East to Odenigbo Hill."
+      arcNote: "Chapter 3 (UI Ibadan): South-West tour complete! At dawn, Chidi boards the Express Bus East toward UNN Nsukka & FUTO!"
     },
 
     // -------------------------------------------------------------------------
-    // STAGE 4: EAST — MAMA NKECHI'S OKPA ESTATE (1960 x 1280, AFTERNOON)
+    // STAGE 4: UNN (UNIVERSITY OF NIGERIA, NSUKKA) — CHITI'S, 11:45 & ODIM GATE
     // -------------------------------------------------------------------------
     {
-      id: 3, number: 4, region: 'east', regionLabel: 'THE EAST', hubId: 'east',
-      title: "Mama Nkechi's Okpa Estate",
-      location: 'Odenigbo Hill, East',
+      id: 3, number: 4, region: 'east', regionLabel: 'UNN • NSUKKA', hubId: 'east',
+      title: "UNN: Chiti's, 11:45 & Odim Gate",
+      location: 'University of Nigeria, Nsukka',
       timeOfDay: 'afternoon',
-      description: 'Expansive red-earth Eastern compound with 3 shady mango trees, main okpa veranda, bole & roasted fish garden, chill hut, pantry, and wandering goats!',
+      description: 'Lion’s Den! Red-earth Nsukka compound with rolling green hills, Chiti’s Akenzua Refectory, 11:45 Pantry, Odim Gate Okpa & Bole, and Franco Chill Hut!',
       difficulty: 'Tricky',
       width: 1960, height: 1280,
       quota: { snacks: 5, meals: 2 },
@@ -862,7 +863,7 @@ window.CJ = window.CJ || {};
       baseXp: 240,
       startCaps: 6, startHunger: 76, hungerDrain: 0.78, parTime: 130,
       spawn: { x: 145, y: 260 },
-      exit: { x: 1620, y: 1010, w: 144, h: 78, label: 'KEKE EXIT' },
+      exit: { x: 1620, y: 1010, w: 144, h: 78, label: 'ODIM GATE KEKE' },
       zones: [
         { x: 0, y: 0, w: 1960, h: 152, kind: 'east_hills' },
         { x: 0, y: 152, w: 1960, h: 956, kind: 'laterite' },
@@ -923,13 +924,13 @@ window.CJ = window.CJ || {};
         { x: 1040, y: 290, kind: 'poster', label: 'Read Mama Nkechi Sign', msg: 'SIGN: "Eat well, study hard, and greet your elders. — Mama Nkechi"' }
       ],
       disguises: [
-        { x: 1480, y: 430, kind: 'apron', label: 'Café Apron' }
+        { x: 1480, y: 430, kind: 'apron', label: "Chiti's Refectory Apron" }
       ],
       doors: [
         { x: 1306, y: 374, w: 26, h: 146, horiz: false, style: 'wood' }
       ],
       rooms: [
-        { x: 1320, y: 240, w: 276, h: 288, label: 'PANTRY' }
+        { x: 1320, y: 240, w: 276, h: 288, label: '11:45 PANTRY' }
       ],
       items: [
         // 3 Hot meals (need 2)
@@ -1012,16 +1013,16 @@ window.CJ = window.CJ || {};
         { x: 640, y: 1050, kind: 'chicken' }
       ],
       storyBeats: [
-        { x: 920, y: 460, r: 170, speaker: 'Mama Nkechi', text: "(Overheard) \"Pack extra pure water for the tired final-year students. My own Ada finishes nursing school this year!\"" },
-        { x: 1020, y: 560, r: 160, speaker: 'Chidi', text: "My conscience just hit me. Every single item goes into my blue IOU ledger—first paycheck, I'm paying everyone back DOUBLE." }
+        { x: 920, y: 460, r: 170, speaker: 'Mama Nkechi', text: "(Overheard) \"Pack extra pure water for the tired UNN & FUTO students by GS Building. My own Ada finishes nursing school this year!\"" },
+        { x: 1020, y: 560, r: 160, speaker: 'Chidi', text: "My conscience just hit me. Every single item goes into my Gbese Book—first paycheck, I'm paying everyone back DOUBLE." }
       ],
       props: [
         { kind: 'zinc_roof', x: 380, y: 222, w: 380, h: 36, color: '#9c3d28' },
         { kind: 'zinc_roof', x: 920, y: 222, w: 400, h: 36, color: '#276744' },
         { kind: 'zinc_roof', x: 1320, y: 222, w: 280, h: 36, color: '#9c3d28' },
-        { kind: 'sign', x: 410, y: 196, w: 320, text: "MAMA NKECHI'S OKPA ESTATE", bg: '#1fb870', fg: '#fff6e6' },
-        { kind: 'sign', x: 470, y: 800, w: 160, text: 'BOLE & FISH GARDEN', bg: '#c85a32', fg: '#fff6e6' },
-        { kind: 'sign', x: 1120, y: 696, w: 220, text: 'CHILL HUT & DINING', bg: '#f7c600', fg: '#1a1208' },
+        { kind: 'sign', x: 410, y: 196, w: 320, text: "UNN • CHITI'S & 11:45", bg: '#1fb870', fg: '#fff6e6' },
+        { kind: 'sign', x: 460, y: 800, w: 184, text: 'ODIM GATE OKPA & BOLE', bg: '#c85a32', fg: '#fff6e6' },
+        { kind: 'sign', x: 1105, y: 696, w: 250, text: 'FRANCO & SUB CHILL HUT', bg: '#f7c600', fg: '#1a1208' },
         { kind: 'mango_canopy', x: 577, y: 447, r: 88 },
         { kind: 'mango_canopy', x: 157, y: 577, r: 88 },
         { kind: 'mango_canopy', x: 1757, y: 697, r: 88 },
@@ -1037,34 +1038,34 @@ window.CJ = window.CJ || {};
         { kind: 'student_npc', x: 1176, y: 506, variant: 1 }
       ],
       dialogue: [
-        { speaker: 'chidi', name: 'Chidi', role: '400L ENGINEERING', text: "Mama Nkechi's entire compound is bustling—veranda, pantry, bole garden, and chill hut. And look at those three massive mango trees!" },
-        { speaker: 'seyi', name: 'Seyi (Phone)', role: 'ROOMMATE', text: "Note the red laterite dirt—it even leaves faint dusty footprints! Grab 5 snacks plus 2 hot meals, and hop into the Keke Exit down southeast." }
+        { speaker: 'chidi', name: 'Chidi', role: '400L ENGINEERING', text: "University of Nigeria, Nsukka! Chiti's Akenzua Refectory, 11:45 Pantry, Franco chill hut, and hot Okpa di oku sizzling by Odim Gate!" },
+        { speaker: 'seyi', name: 'Seyi (Phone)', role: 'JAJA HALL ROOMMATE', text: "Mind the red Nsukka laterite dust—it leaves footprints! Grab 5 snacks plus 2 hot meals, then catch the Keke outside Odim Gate." }
       ],
-      arcNote: "Chapter 4: Chidi underlines 'Mama Nkechi — pay back ×2!' in his blue notebook. His heart is warm even on an empty bank account."
+      arcNote: "Chapter 4 (UNN Nsukka): Chidi underlines 'Mama Nkechi — pay back ×2!' Next stop: Canaanland — Covenant University!"
     },
 
     // -------------------------------------------------------------------------
-    // STAGE 5: EAST — ODENIGBO FRESH-MART & BAKERY (2040 x 1320) — NEW!
+    // STAGE 5: COVENANT UNIVERSITY (OTA) — CUSM MALL & CAFÉ 2
     // -------------------------------------------------------------------------
     {
-      id: 4, number: 5, region: 'east', regionLabel: 'THE EAST', hubId: 'east',
-      title: 'Odenigbo Fresh-Mart & Bakery',
-      location: 'Odenigbo Arcade, East',
+      id: 4, number: 5, region: 'east', regionLabel: 'COVENANT', hubId: 'east',
+      title: 'Covenant: CUSM Mall & Café 2',
+      location: 'Canaanland, Ota (CU)',
       timeOfDay: 'afternoon',
-      description: 'Massive Eastern plaza grocery & hot-bakery superstore! 5 wide aisles, shawarma & bakery wing, indoor café lounge, CCTV cameras, and a sneaky courtyard breaker.',
+      description: 'Covenant University’s iconic CUSM Shopping Mall connected to Café 2 & Café 1 Deli! 5 stocked grocery aisles, Ewa Agoyin & iced tea, CCTV, and Hebron Chapel shuttle!',
       difficulty: 'Tricky',
       width: 2040, height: 1320,
       quota: { snacks: 5, meals: 2 },
-      sideGoal: { id: 'blackout', text: 'Cut the arcade power once', xp: 85 },
+      sideGoal: { id: 'blackout', text: 'Cut CUSM mall power once', xp: 85 },
       baseXp: 270,
       startCaps: 6, startHunger: 74, hungerDrain: 0.82, parTime: 135,
       spawn: { x: 170, y: 1020 },
-      exit: { x: 1740, y: 1020, w: 148, h: 78, label: 'KEKE EXIT' },
+      exit: { x: 1740, y: 1020, w: 148, h: 78, label: 'HEBRON SHUTTLE' },
       zones: [
         { x: 0, y: 0, w: 2040, h: 146, kind: 'east_hills' },
         { x: 0, y: 146, w: 2040, h: 1000, kind: 'laterite' },
         { x: 0, y: 1146, w: 2040, h: 174, kind: 'asphalt_east' },
-        // Massive Arcade Fresh-Mart building
+        // Massive CUSM Shopping Mall & Café 2 building
         { x: 260, y: 220, w: 1520, h: 720, kind: 'tile_east' },
         // Grocery wing (left half)
         { x: 260, y: 220, w: 860, h: 720, kind: 'tile_market' },
@@ -1125,11 +1126,11 @@ window.CJ = window.CJ || {};
         { x: 294, y: 910, baseAngle: -Math.PI * 0.25, sweep: 0.85, speed: 0.8, range: 260, fov: 0.62 }
       ],
       breakers: [
-        { x: 1020, y: 265, label: 'Flip Arcade Breaker' },
-        { x: 1810, y: 740, label: 'Cut Exterior Fuse Box' }
+        { x: 1020, y: 265, label: 'Flip CUSM Mall Breaker' },
+        { x: 1810, y: 740, label: 'Cut Café 2 Fuse Box' }
       ],
       disguises: [
-        { x: 1280, y: 290, kind: 'vest', label: 'Fresh-Mart Vest' }
+        { x: 1280, y: 290, kind: 'vest', label: 'CUSM Mall Staff Vest' }
       ],
       doors: [
         { x: 1106, y: 454, w: 26, h: 166, horiz: false, style: 'glass' },
@@ -1137,23 +1138,23 @@ window.CJ = window.CJ || {};
         { x: 1754, y: 514, w: 26, h: 146, horiz: false, style: 'wood' }
       ],
       rooms: [
-        { x: 1120, y: 220, w: 646, h: 718, label: 'BAKERY & CAFÉ' }
+        { x: 1120, y: 220, w: 646, h: 718, label: 'CAFÉ 2 & DELI' }
       ],
       interactables: [
-        { x: 1175, y: 270, kind: 'water', label: 'Café Water Cooler' }
+        { x: 1175, y: 270, kind: 'water', label: 'Café 2 Iced Water' }
       ],
       items: [
         // 3 Hot meals (need 2)
         { x: 1266, y: 460, food: 'chicken' },
-        { x: 1596, y: 490, food: 'abacha' },
+        { x: 1596, y: 490, food: 'jollof' },
         { x: 1596, y: 710, food: 'friedrice' },
-        // Quick snacks
+        // Quick snacks (including Covenant's iconic Ewa Agoyin & Bread!)
         { x: 520, y: 306, food: 'gala' },
         { x: 520, y: 456, food: 'donut' },
         { x: 520, y: 606, food: 'chinchin' },
         { x: 520, y: 746, food: 'agege' },
         { x: 890, y: 560, food: 'malt' },
-        { x: 1510, y: 392, food: 'shawarma' },
+        { x: 1510, y: 392, food: 'ewa' },
         { x: 1590, y: 392, food: 'meatpie' },
         { x: 1640, y: 420, food: 'zobo' }
       ],
@@ -1221,14 +1222,14 @@ window.CJ = window.CJ || {};
         { x: 1920, y: 820, kind: 'chicken' }
       ],
       storyBeats: [
-        { x: 1260, y: 540, r: 160, speaker: 'Chidi', text: "Grocery store on the left, indoor café lounge on the right! Fresh chicken & chips AND shawarma..." }
+        { x: 1260, y: 540, r: 160, speaker: 'Chidi', text: "Covenant’s CUSM Mall on the left, Café 2 EPL hangout on the right! That Ewa Agoyin & soft bread smells unreal..." }
       ],
       props: [
         { kind: 'zinc_roof', x: 260, y: 202, w: 620, h: 36, color: '#1e6e7c' },
         { kind: 'zinc_roof', x: 1060, y: 202, w: 720, h: 36, color: '#9c3d28' },
-        { kind: 'sign', x: 520, y: 896, w: 300, text: 'FRESH-MART GROCERY', bg: '#f7c600', fg: '#1a1208' },
-        { kind: 'sign', x: 1200, y: 896, w: 280, text: 'BAKERY & CAFÉ LOUNGE', bg: '#f25c3b', fg: '#fff6e6' },
-        { kind: 'sign', x: 1430, y: 284, w: 220, text: 'SHAWARMA & BREAD', bg: '#1fb870', fg: '#062415' },
+        { kind: 'sign', x: 520, y: 896, w: 300, text: 'CU SHOPPING MALL (CUSM)', bg: '#f7c600', fg: '#1a1208' },
+        { kind: 'sign', x: 1200, y: 896, w: 280, text: 'CAFÉ 2 • EPL HANGOUT', bg: '#f25c3b', fg: '#fff6e6' },
+        { kind: 'sign', x: 1430, y: 284, w: 220, text: 'CAFÉ 1 & EWA AGOYIN', bg: '#1fb870', fg: '#062415' },
         { kind: 'mango_canopy', x: 135, y: 437, r: 86 },
         { kind: 'mango_canopy', x: 1907, y: 437, r: 86 },
         { kind: 'steam', x: 1266, y: 508 },
@@ -1238,29 +1239,29 @@ window.CJ = window.CJ || {};
         { kind: 'student_npc', x: 1245, y: 706, variant: 2 }
       ],
       dialogue: [
-        { speaker: 'chidi', name: 'Chidi', role: '400L ENGINEERING', text: "Odenigbo Fresh-Mart & Bakery! Wait—did Adaeze transfer from Lagos to supervise this branch too?!" },
-        { speaker: 'seyi', name: 'Seyi (Phone)', role: 'ROOMMATE', text: "Regional manager energy! Watch the three CCTV cameras, use the breaker box to cut power, and pull off 5 snacks plus 2 café meals." }
+        { speaker: 'chidi', name: 'Chidi', role: '400L ENGINEERING', text: "Canaanland, Ota — Covenant University! CUSM Shopping Mall, Café 1 & Café 2 match-day lounge right past Daniel & Joseph Hall!" },
+        { speaker: 'seyi', name: 'Seyi (Phone)', role: 'JAJA HALL ROOMMATE', text: "Adaeze runs tight security here with 3 CCTV cameras! Use the breaker box, grab Ewa Agoyin + 2 Café 2 meals, and bolt to Hebron Chapel Shuttle!" }
       ],
-      arcNote: "Chapter 5: With only one final paper standing between him and graduation, Chidi heads toward the glowing lanterns of the Senate Night Market."
+      arcNote: "Chapter 5 (Covenant University): Out of Canaanland full of Café 2 Chicken & Ewa Agoyin! One final campus left: Babcock University!"
     },
 
     // -------------------------------------------------------------------------
-    // STAGE 6: EAST — GRAND SENATE NIGHT MARKET (2120 x 1360, DUSK FINALE!)
+    // STAGE 6: BABCOCK UNIVERSITY — BABRITE, AMPHITHEATRE & THE STRIP (FINALE!)
     // -------------------------------------------------------------------------
     {
-      id: 5, number: 6, region: 'east', regionLabel: 'THE EAST', hubId: 'east',
-      title: 'Grand Senate Night Market',
-      location: 'Odenigbo Plaza, East',
+      id: 5, number: 6, region: 'east', regionLabel: 'BABCOCK', hubId: 'east',
+      title: 'Babcock: Babrite & Amphitheatre',
+      location: 'Ilishan-Remo, Babcock Univ.',
       timeOfDay: 'dusk',
-      description: 'The huge lantern-lit exam-eve finale! VIP Senate Hall, Suya & Bole Alley, 24/7 Provision Mart, CCTV, generator house, Tunde Gist livestreaming, and the full crew!',
+      description: 'Lantern-lit finale at Babcock University! Babrite Guest House VIP, Amphitheatre Plaza, The Strip & Ilishan Grill, Babrite Superstore, Welch/Mandela Gen House, and Tunde Gist!',
       difficulty: 'Grand Finale',
       width: 2120, height: 1360,
       quota: { snacks: 6, meals: 2 },
-      sideGoal: { id: 'vipfeast', text: 'Devour the Senate VIP Feast', xp: 140, foodId: 'nkwobi' },
+      sideGoal: { id: 'vipfeast', text: 'Devour the Babrite VIP Feast', xp: 140, foodId: 'nkwobi' },
       baseXp: 360,
       startCaps: 7, startHunger: 78, hungerDrain: 0.8, parTime: 165,
       spawn: { x: 1920, y: 1090 },
-      exit: { x: 110, y: 1060, w: 152, h: 82, label: 'KEKE EXIT' },
+      exit: { x: 110, y: 1060, w: 152, h: 82, label: 'ILISHAN GATE' },
       zones: [
         { x: 0, y: 0, w: 2120, h: 152, kind: 'east_hills' },
         { x: 0, y: 152, w: 2120, h: 1030, kind: 'laterite' },
@@ -1321,16 +1322,16 @@ window.CJ = window.CJ || {};
         { x: 1540, y: 266, baseAngle: Math.PI * 0.72, sweep: 0.9, speed: 0.85, range: 280, fov: 0.65 }
       ],
       breakers: [
-        { x: 1860, y: 318, label: 'Kill Main Plaza Generator' },
-        { x: 400, y: 458, label: 'Cut West Stall Fuse' }
+        { x: 1860, y: 318, label: 'Kill Welch/Mandela Generator' },
+        { x: 400, y: 458, label: 'Cut The Strip Fuse' }
       ],
       disguises: [
-        { x: 1920, y: 295, kind: 'vest', label: 'Event Crew Vest' }
+        { x: 1920, y: 295, kind: 'vest', label: 'Babrite Crew Vest' }
       ],
       doors: [],
       rooms: [
-        { x: 700, y: 240, w: 720, h: 250, label: 'VIP SENATE HALL' },
-        { x: 1640, y: 420, w: 360, h: 480, label: '24/7 MART' }
+        { x: 700, y: 240, w: 720, h: 250, label: 'BABRITE VIP HALL' },
+        { x: 1640, y: 420, w: 360, h: 480, label: 'BABRITE SUPERSTORE' }
       ],
       interactables: [
         { x: 1060, y: 920, kind: 'water', label: 'Free Pure Water' }
@@ -1368,7 +1369,7 @@ window.CJ = window.CJ || {};
             { x: 1250, y: 500, wait: 1.2, look: Math.PI },
             { x: 870, y: 500, wait: 1.2, look: 0 }
           ],
-          barks: { suspicious: ['Who is at the VIP Feast?!', 'Wait o…'], alert: ['Stop that boy!', 'My Senate VIP Feast!'] }
+          barks: { suspicious: ['Who is at the VIP Feast?!', 'Wait o…'], alert: ['Stop that boy!', 'My Babrite VIP Feast!'] }
         },
         {
           id: 'chinedu', name: 'Chinedu', x: 460, y: 660,
@@ -1427,18 +1428,18 @@ window.CJ = window.CJ || {};
         { y: 1236, dir: 1, speed: 112, kind: 'car', color: '#457b9d', offset: 1450 }
       ],
       storyBeats: [
-        { x: 1620, y: 660, r: 170, speaker: 'Tunde Gist', text: "(Livestreaming) \"Chat, 4,000 viewers! Stay locked—the Phantom Scholar is DEFINITELY here tonight!\"" },
-        { x: 1060, y: 500, r: 170, speaker: 'Chidi', text: "The legendary Senate VIP Feast! Cut the main plaza generator in the northeast corner if you want a dramatic blackout!" }
+        { x: 1620, y: 660, r: 170, speaker: 'Tunde Gist', text: "(Livestreaming) \"Chat, 4,000 viewers at Babcock Amphitheatre! Stay locked—the Phantom Scholar is here in Ilishan-Remo!\"" },
+        { x: 1060, y: 500, r: 170, speaker: 'Chidi', text: "Babrite Guest House VIP Feast! Cut the Welch/Mandela generator in the northeast corner if you need a blackout!" }
       ],
       props: [
         { kind: 'zinc_roof', x: 560, y: 222, w: 340, h: 36, color: '#276744' },
         { kind: 'zinc_roof', x: 1220, y: 222, w: 340, h: 36, color: '#276744' },
         { kind: 'zinc_roof', x: 110, y: 402, w: 330, h: 34, color: '#9c3d28' },
         { kind: 'zinc_roof', x: 1660, y: 402, w: 330, h: 34, color: '#1e6e7c' },
-        { kind: 'sign', x: 900, y: 196, w: 320, text: 'GRAND SENATE NIGHT MARKET', bg: '#f7c600', fg: '#1a1208' },
-        { kind: 'sign', x: 130, y: 374, w: 280, text: 'NIGHT SUYA & BOLE ALLEY', bg: '#f25c3b', fg: '#fff6e6' },
-        { kind: 'sign', x: 1680, y: 374, w: 280, text: '24/7 PROVISION MART', bg: '#1fa3b1', fg: '#fff6e6' },
-        { kind: 'sign', x: 1765, y: 174, w: 190, text: 'GENERATOR HOUSE', bg: '#1f2937', fg: '#ff7a5c' },
+        { kind: 'sign', x: 890, y: 196, w: 340, text: 'BABCOCK AMPHITHEATRE & VIP', bg: '#f7c600', fg: '#1a1208' },
+        { kind: 'sign', x: 130, y: 374, w: 280, text: 'THE STRIP & ILISHAN GRILL', bg: '#f25c3b', fg: '#fff6e6' },
+        { kind: 'sign', x: 1680, y: 374, w: 280, text: 'BABRITE SUPERSTORE', bg: '#1fa3b1', fg: '#fff6e6' },
+        { kind: 'sign', x: 1755, y: 174, w: 210, text: 'WELCH / MANDELA GEN', bg: '#1f2937', fg: '#ff7a5c' },
         { kind: 'string_lights', x1: 140, y1: 420, x2: 1060, y2: 240 },
         { kind: 'string_lights', x1: 1060, y1: 240, x2: 1960, y2: 420 },
         { kind: 'string_lights', x1: 580, y1: 540, x2: 1540, y2: 540 },
@@ -1459,10 +1460,10 @@ window.CJ = window.CJ || {};
         { kind: 'student_npc', x: 1084, y: 676, variant: 3 }
       ],
       dialogue: [
-        { speaker: 'chidi', name: 'Chidi', role: '400L ENGINEERING', text: "The night before my final exam ever. Every vendor from Lagos to Odenigbo is here, plus Tunde Gist livestreaming to the whole country!" },
-        { speaker: 'seyi', name: 'Seyi (Phone)', role: 'ROOMMATE', text: "Pull off 6 snacks and 2 hot meals—including the Senate VIP Feast if you dare—and japa to the Keke Exit down southwest. Become a legend!" }
+        { speaker: 'chidi', name: 'Chidi', role: '400L ENGINEERING', text: "Grand finale at Babcock University, Ilishan-Remo! Babrite Superstore, The Strip, Welch & Nelson Mandela Hall lights, and the iconic Amphitheatre!" },
+        { speaker: 'seyi', name: 'Seyi (Phone)', role: 'JAJA HALL ROOMMATE', text: "Watch Tunde Gist livestreaming! Clear 6 snacks & 2 hot meals—including the Babrite VIP Feast—then escape to Ilishan Gate!" }
       ],
-      arcNote: "Grand Finale: Under glowing lanterns and twinkling fireflies, Chidi leaps into the Keke Napep with a full stomach and an unbroken streak!"
+      arcNote: "Grand Finale (Babcock University): Under the glowing Amphitheatre lanterns, Chidi conquers all 6 iconic Nigerian campuses!"
     }
   ];
 

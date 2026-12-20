@@ -231,7 +231,7 @@ window.CJ = window.CJ || {};
       radioEl.appendChild(card);
     });
 
-    // Lifetime IOU Ledger
+    // Lifetime Gbese Ledger
     const iouEl = $('pt-iou');
     const hist = save.lootHistory || {};
     const rows = Object.keys(hist).map((id) => {
@@ -798,7 +798,7 @@ window.CJ = window.CJ || {};
           ${res.stage.sideGoal ? `<span class="sb-item ${res.run.sideDone ? 'earned' : ''}">${res.run.sideDone ? '⚡' : '○'} ${res.stage.sideGoal.text}</span>` : ''}
         `;
         $('clear-arc-note').textContent = res.stage.arcNote;
-        $('btn-clear-next').textContent = res.isFinal ? 'Read Epilogue ▸' : (res.stage.number === 3 ? 'Ride Bus East ▸' : `Stage ${res.stage.number + 1} ▸`);
+        $('btn-clear-next').textContent = res.isFinal ? 'Read Epilogue ▸' : (res.stage.number === 3 ? 'Bus to UNN / FUTO ▸' : `Stage ${res.stage.number + 1} ▸`);
       },
       onTogglePhone: togglePhone,
       onLaunchStage: startStageWithStory,

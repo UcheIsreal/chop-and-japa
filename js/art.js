@@ -242,7 +242,7 @@ window.CJ = window.CJ || {};
         ctx.globalAlpha = 1;
       }
 
-      // Layered rolling Nsukka/Odenigbo green hills
+      // Layered rolling Nsukka / Owerri green hills
       const layers = isDusk
         ? [{ y: 66, amp: 24, freq: 0.005, c: '#263f38' }, { y: 88, amp: 20, freq: 0.0072, c: '#1c3328' }, { y: 108, amp: 14, freq: 0.009, c: '#15281e' }]
         : [{ y: 62, amp: 26, freq: 0.0048, c: '#5b9e6d' }, { y: 86, amp: 22, freq: 0.007, c: '#3d824d' }, { y: 108, amp: 14, freq: 0.0095, c: '#296336' }];
@@ -1249,6 +1249,22 @@ window.CJ = window.CJ || {};
       roundRect(ctx, -13, -5, 26, 10, 4); ctx.fill();
       ctx.fillStyle = '#e84c2e';
       ctx.fillRect(-4, -5, 7, 10);
+    } else if (def.id === 'spag') {
+      // Iconic Korede Spag orange bowl!
+      ctx.fillStyle = '#fff6e6';
+      ctx.beginPath(); ctx.arc(0, 1, 11, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#f26419';
+      ctx.beginPath(); ctx.arc(0, 1, 8, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#ffd166'; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.arc(-2, 0, 4, 0, Math.PI * 1.4); ctx.stroke();
+    } else if (def.id === 'ewa') {
+      // Covenant Café 2 Ewa Agoyin & soft bread!
+      ctx.fillStyle = '#d98a36';
+      roundRect(ctx, -11, -7, 13, 14, 4); ctx.fill();
+      ctx.fillStyle = '#7c2d12';
+      ctx.beginPath(); ctx.arc(6, 1, 7, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#e8c088';
+      ctx.beginPath(); ctx.arc(5, 0, 4, 0, Math.PI * 2); ctx.fill();
     } else if (def.id === 'suya') {
       ctx.rotate(-0.35);
       ctx.strokeStyle = '#d4a373'; ctx.lineWidth = 2;
